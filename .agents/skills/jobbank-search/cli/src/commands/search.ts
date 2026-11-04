@@ -1,12 +1,18 @@
 import { defineCommand, option } from "@bunli/core"
 import { z } from "zod"
-import { rssFetch, fetchWithUA, writeError, parseRssDescription, extractJobIdFromUrl, BASE_URL, type RssItem } from "../helpers.js"
+import { rssFetch, fetchWithUA, writeError, parseRssDescription, extractJobIdFromUrl, stripInvisible, BASE_URL, type RssItem } from "../helpers.js"
 
 export function normalizeSearchItem(item: RssItem): Record<string, unknown> {
   const parsed = parseRssDescription(item.description)
   const id = extractJobIdFromUrl(item.link)
-  const posted = item.pubDate ? new Date(item.pubDate).toISOString() : ""
-  return {
+  // Guard the parse: new Date(<unparseable>) is an Invalid Date whose
+  // toISOString() throws RangeError, and this runs inside an unguarded
+  // items.map() - one bad feed item would kill the whole search as
+  // API_ERROR (#416). An unparseable pubDate degrades to the same shape
+  // as an absent one: posted "", date null.
+  const parsedDate = item.pubDate ? new Date(item.pubDate) : null
+  const posted = parsedDate && !Number.isNaN(parsedDate.getTime()) ? parsedDate.toISOString() : ""
+  return stripInvisible({
     id,
     title: item.title,
     company: parsed.company,
@@ -17,7 +23,7 @@ export function normalizeSearchItem(item: RssItem): Record<string, unknown> {
     posted,
     date: posted ? posted.slice(0, 10) : null,
     deadline: parsed.deadline,
-  }
+  })
 }
 
 export const search = defineCommand({
@@ -31,21 +37,27 @@ export const search = defineCommand({
       description: "Exclude keywords (antikey)",
     }),
     type: option(z.union([z.string(), z.array(z.string())]).optional(), {
+      repeatable: true,
       description: "Job type code (cvtype). Repeatable: --type 3 --type 6",
     }),
     education: option(z.union([z.string(), z.array(z.string())]).optional(), {
+      repeatable: true,
       description: "Education field code (udd). Repeatable.",
     }),
     location: option(z.union([z.string(), z.array(z.string())]).optional(), {
+      repeatable: true,
       description: "Region code (amt). Repeatable.",
     }),
     "work-area": option(z.union([z.string(), z.array(z.string())]).optional(), {
+      repeatable: true,
       description: "Work area / function code (erf). Repeatable.",
     }),
     industry: option(z.union([z.string(), z.array(z.string())]).optional(), {
+      repeatable: true,
       description: "Industry code (branche). Repeatable.",
     }),
     "suitable-for": option(z.union([z.string(), z.array(z.string())]).optional(), {
+      repeatable: true,
       description: "Suitable-for code (andet). Repeatable.",
     }),
     company: option(z.coerce.number().int().min(1).optional(), {

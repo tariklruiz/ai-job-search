@@ -1,6 +1,6 @@
 import { defineCommand, option } from "@bunli/core"
 import { z } from "zod"
-import { htmlFetch, writeError } from "../helpers.js"
+import { htmlFetch, stripInvisible, visibleHtml, writeError } from "../helpers.js"
 
 const BASE_URL = "https://www.jobindex.dk"
 
@@ -60,23 +60,38 @@ function stripTags(html: string): string {
 }
 
 /**
- * Extract job ID from URL or return as-is if already an ID
+ * Parse a detail invocation's <id|url> into a canonical fetch target, or null.
+ *
+ * This is the gate between a stored (untrusted) URL and a network fetch, so it
+ * must never trust the raw string: the previous version fetched any http(s)
+ * URL verbatim and, when the path didn't match, used the whole input URL as
+ * the id - a non-posting page (a redirect target, a look-alike host, the
+ * homepage) came back as a well-formed fake posting with exit 0 (#447). A URL
+ * input now needs a jobindex.dk host (apex or subdomain) and a
+ * /jobannonce/<id> path, and the fetch URL is rebuilt from the extracted id -
+ * the canonical short form the bare-id path always used. A bare id stays a
+ * permissive scheme- and slash-free token (the jobnet precedent): the server
+ * 404s unknowns loudly, which is the honest failure. Exported for tests.
  */
-function extractIdFromUrl(url: string): string {
-  // Match IDs like h1647303, r13677312, etc.
-  const match = url.match(/\/jobannonce\/([a-zA-Z]\d+)/)
-  if (match) return match[1]
-  return url
-}
-
-function buildUrl(idOrUrl: string): { url: string; id: string } {
-  if (idOrUrl.startsWith("http")) {
-    const id = extractIdFromUrl(idOrUrl)
-    return { url: idOrUrl, id }
+export function buildUrl(idOrUrl: string): { url: string; id: string } | null {
+  const trimmed = idOrUrl.trim()
+  if (/^https?:\/\//i.test(trimmed)) {
+    let host: string
+    try {
+      host = new URL(trimmed).hostname.toLowerCase()
+    } catch {
+      return null
+    }
+    if (host !== "jobindex.dk" && !host.endsWith(".jobindex.dk")) return null
+    // Match IDs like h1647303, r13677312, etc.
+    const match = trimmed.match(/\/jobannonce\/([a-zA-Z]\d+)/)
+    if (!match) return null
+    return { url: `${BASE_URL}/jobannonce/${match[1]}`, id: match[1] }
   }
-  // It's a bare ID
-  const url = `${BASE_URL}/jobannonce/${idOrUrl}`
-  return { url, id: idOrUrl }
+  if (/^[a-zA-Z0-9_-]+$/.test(trimmed)) {
+    return { url: `${BASE_URL}/jobannonce/${trimmed}`, id: trimmed }
+  }
+  return null
 }
 
 const DANISH_MONTHS: Record<string, string> = {
@@ -120,17 +135,13 @@ function jdBlockValue(html: string, cls: string): string | null {
   return m ? decodeHtmlEntities(stripTags(m[1])).replace(/\s+/g, " ").trim() || null : null
 }
 
-/** Drop head/script/style content so text scans never read CSS or JS. */
-function visibleHtml(html: string): string {
-  return html
-    .replace(/<head[\s\S]*?<\/head>/gi, "")
-    .replace(/<script[\s\S]*?<\/script>/gi, "")
-    .replace(/<style[\s\S]*?<\/style>/gi, "")
-    .replace(/<!--[\s\S]*?-->/g, "")
+/** Drop head content and unrendered markup so text scans never read CSS, JS or hidden text. */
+function visibleBody(html: string): string {
+  return visibleHtml(html.replace(/<head[\s\S]*?<\/head>/gi, ""))
 }
 
 function bodyText(html: string): string | null {
-  const text = decodeHtmlEntities(stripTags(visibleHtml(html).replace(/<(br|\/p|\/div|\/li|\/h[1-6])[^>]*>/gi, "\n")))
+  const text = decodeHtmlEntities(stripTags(visibleBody(html).replace(/<(br|\/p|\/div|\/li|\/h[1-6])[^>]*>/gi, "\n")))
     .split("\n")
     .map((line) => line.replace(/\s+/g, " ").trim())
     .filter(Boolean)
@@ -189,13 +200,13 @@ export function parseDetailPage(html: string, url: string, id: string): DetailRe
     deadline = toIsoDate(jdBlockValue(html, "jd-deadline"))
     employmentType = jdBlockValue(html, "jd-type")
     hours = jdBlockValue(html, "jd-workhours")
-    const desc = html.match(/class="jd-description"[^>]*>([\s\S]*?)<\/div>/i)
+    const desc = visibleHtml(html).match(/class="jd-description"[^>]*>([\s\S]*?)<\/div>/i)
     description = desc
       ? decodeHtmlEntities(stripTags(desc[1])).replace(/\s+/g, " ").trim() || null
       : null
   } else {
     // hr-manager-style widget: a rowheader label followed by the value span.
-    const workplace = visibleHtml(html).match(
+    const workplace = visibleBody(html).match(
       /class="workplace[^"]*"[\s\S]*?<span class="empty">([\s\S]*?)<\/span>/i,
     )
     location = workplace
@@ -205,7 +216,7 @@ export function parseDetailPage(html: string, url: string, id: string): DetailRe
     // Deadline: label + a real date within range, scanned only over visible
     // markup - the label also appears inside a CSS comment on these pages,
     // which the previous parser captured verbatim as the deadline.
-    const due = visibleHtml(html).match(
+    const due = visibleBody(html).match(
       /(?:Ansøgningsfrist|Application\s*due|Frist)[\s\S]{0,300}?(\d{2}-\d{2}-\d{4}|\d{4}-\d{2}-\d{2}|\d{1,2}\.?\s+[a-zæøå]+\s+\d{4})/i,
     )
     deadline = due ? toIsoDate(due[1]) : null
@@ -229,7 +240,7 @@ export function parseDetailPage(html: string, url: string, id: string): DetailRe
 
   const timeMatch = html.match(/<time[^>]+datetime="([^"]+)"/)
 
-  return {
+  return stripInvisible({
     id,
     title,
     company,
@@ -242,7 +253,7 @@ export function parseDetailPage(html: string, url: string, id: string): DetailRe
     applyUrl,
     url,
     description,
-  }
+  })
 }
 
 export const detail = defineCommand({
@@ -262,7 +273,15 @@ export const detail = defineCommand({
       process.exit(1)
     }
 
-    const { url, id } = buildUrl(idArg)
+    const parsed = buildUrl(idArg)
+    if (!parsed) {
+      writeError(
+        `Could not parse a jobindex job id or jobannonce URL from "${idArg}"`,
+        "BAD_ID",
+      )
+      process.exit(1)
+    }
+    const { url, id } = parsed
 
     try {
       const html = await htmlFetch(url)
