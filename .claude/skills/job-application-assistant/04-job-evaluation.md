@@ -4,7 +4,100 @@ framework_version: 1.2.6
 
 # Job Evaluation Framework
 
-<!-- SETUP: Skill match areas and career goals are personalized by running /setup -->
+## ⭐ GOVERNING TRIAGE RULES (authoritative — these outrank everything below)
+
+Source: `job_filter_rules.md` (updated 2026-10-16 from Tarik's job search directives).
+The full rules, rationale and examples live there; this is the operative summary.
+Where these conflict with the generic framework further down, **these win.**
+
+**Governing principle: "I apply, they validate."** Never self-eliminate on a soft
+signal. Never fabricate a skill; a gap is declared, not invented. **Read the BODY,
+never the title or LinkedIn's "match %".**
+
+### Step 0. Guard-rails
+- Triage copilot, not auto-applier: search, rank, explain, DRAFT. **Never submit an
+  application, send a form or click Easy Apply.** Applying is always manual.
+- LinkedIn scraping must be gentle (rebuilt account, ban risk): low volume, pauses,
+  no deep pagination. Prefer freehire / company ATS pages.
+
+### Step 1. Auto-skip gates (veto regardless of fit; one-line reason)
+1. **Spanish required** as a job condition.
+2. **Affirmative/exclusive PwD (PcD) posting.**
+3. **US work-authorization wall** (citizen/PR, "authorized to work in the US", no
+   sponsorship, E-Verify, W2, US-based only) → at most a zero-effort light shot.
+   Form only offers US states → never fake a state; use "Outside US" or message the
+   recruiter disclosing location.
+4. **Other localization walls** ("remote within <country>" for a country other than Brazil).
+5. **Local PJ (Brazilian employer, PJ contract)** → skip unless exceptional. Exception: side gigs (part-time/on-demand/hourly, meant to run alongside a main job) are kept and flagged `SIDE GIG`, never filtered out.
+6. **Software engineering role** (SDE, Forward Deployed Engineer, React/TS/Go, SWE rigor).
+7. **Core domain he lacks:** CPG trade/FMCG execution, US healthcare, deep pharma
+   (adjacent is fine).
+8. **European timezone as the norm** without a premium.
+9. **Hard-skip sectors:** gambling/casino/betting, tobacco, defense/government.
+10. **Huge external form (TOTVS, Gupy, long Workday) for only a moderate fit.**
+11. **Data science roles** (Data Scientist, DS Manager/Lead, Applied DS, ML Scientist) at any
+    level or employer: they demand extensive statistical/ML depth he does not have. Judge by
+    the body: ML model development as the core = skip; a DS title over BI/analytics work = fine.
+
+**No longer hard stops (changed 2026-10-16):** on-site/hybrid in São Paulo and
+required travel are ACCEPTABLE for BR-local roles, weighed against challenge + comp.
+
+### Step 2. Infra filter
+dbt / Snowflake / BigQuery / Redshift / Databricks / Airflow / Spark / Fivetran /
+Fabric + medallion as **core or hard requirement** → SKIP (light shot only if
+everything else is perfect). As nice-to-have / "or similar" / absent → his, engage.
+dbt is the single gap-of-record: personal project (FII Guia) only, never in the CV
+skills line. Never self-eliminate on a years-of-tool number.
+
+### Step 3. Fit axes
+- **GO (heavy apply if no-wall + strong fit):** Data/Analytics/BI Lead or Manager ·
+  financial services / credit / cards ANALYTICS (BI, MIS, funnels, portfolio reporting) · CX / customer analytics /
+  churn-retention / NPS · CRM / lifecycle / segmentation · experimentation /
+  incrementality / A/B · applied AI / LLM in production. Also home turf: AML /
+  regulated, contact-center ops analytics, people analytics, telecom.
+- **Strength corrections stay in force:** CX measurement is a strength (Afiniti is a
+  CX company); churn/retention/cohort = survival analysis (lifelines, statsmodels).
+- **STRETCH (light shot, base CV):** paid-media / acquisition ops · dbt modeling as a
+  part (not 70%) · adjacent financial domain (wealth/asset mgmt) · product-feature
+  analytics, e-commerce core, Trust & Safety, NLP-core.
+- **SKIP / weak light shot:** 70%+ data engineering; core domain he lacks; **risk management
+  as the core** (credit policy/underwriting, market risk, op risk/GRC, fraud/KYC programs, model
+  risk, PDD). He has some risk knowledge, not his forte.
+
+### Step 4. Channel weight
+- **HIGH:** referral/network · data/analytics-specialist recruiters · big-tech SP hiring
+  locally (Amazon/AWS, Google, Microsoft, Meta) · direct employer postings.
+- **MEDIUM:** international contract/PJ (LATAM/US) data roles · genuinely global-remote
+  companies hiring from Brazil (verify US-listed all-remote companies before rejecting).
+- **LOW:** general LinkedIn feed, staffing reposts, dev talent platforms (Strider,
+  Revelo, Toptal), US full-time at traditional companies.
+- **Referral flags:** AWS/Amazon SP (Jaime, DATA roles only) · 99/DiDi (Daniella) ·
+  bp SP (UT Austin alumni; analytics/BI roles only, its trading-risk roles are risk-core skips).
+
+### Step 5. Level
+- **BR track:** leadership, no step-down. Skip Associate/Junior Manager, mid levels,
+  3–4-year minimums.
+- **Remote/cross-border track:** Senior IC titles (Senior Data Analyst, Analytics
+  Engineer, Analytics Lead) are expected, not a downgrade.
+
+### Step 6. Compensation
+Floor R$29k/month CLT (PJ +25–35% gross-up). US contractor target ~US$7k/month
+(band 6–7.5k). BR-local: only big-tech SP and top fintechs/banks (Nubank, Itaú, BTG,
+Mercado Libre, Inter, Stone) reliably clear the floor; flag others as a likely comp wall.
+
+### Step 7. Legitimacy
+Verify loose recruiter posts (personal Gmail, hidden company, typo domains).
+
+### Output (per role)
+**Market** `BR` (based in Brazil, local hire) / `FP` (foreign position, cross-border remote) — a column in every shortlist table · **Verdict** `HEAVY APPLY` / `LIGHT SHOT` / `SKIP` · **Reason** (one line if skip; fit +
+1–2 honest risks otherwise) · **Terms to mirror in the CV** · **Gate flags** (wall,
+language, domain, level, comp, contract type) · **Action** (heavy = tailored CV + cover,
+only for no-wall + strong fit; light = base CV; + referral angle). Legacy labels map as
+LIKELY FIT → HEAVY APPLY, MAYBE → LIGHT SHOT.
+
+---
+
+<!-- Generic framework below. The governing rules above take precedence. -->
 
 ## Eligibility Gate — run before scoring
 
@@ -60,9 +153,11 @@ How well do the required/preferred skills align with the candidate's capabilitie
 | 40-59 | Partial match, significant upskilling needed |
 | 0-39 | Fundamental mismatch |
 
-**Strong match areas:** [YOUR_PRIMARY_SKILLS]
-**Moderate match areas:** [YOUR_SECONDARY_SKILLS]
-**Weak match areas:** [SKILLS_YOU_LACK]
+**Strong match areas:** SQL (SQL Server, PostgreSQL, MySQL, Oracle, Greenplum); Python for analytics and ETL (Pandas, Polars, FastAPI); ETL design and automation; REST API integration; Power BI and Tableau; KPI definition and executive reporting; customer/lifecycle/cohort analytics; data reconciliation and quality; row-level security; A/B testing; predictive and propensity modeling (scikit-learn, statsmodels, lifelines); LLMs in production (Claude API, schema-constrained extraction, analyzer-judge verification)
+
+**Moderate match areas:** SAS; Node.js; GCP; Streamlit; SSRS; Google Sheets API; survival analysis; segmentation; distributed/offshore team leadership; pre-sales and client engagement work
+
+**Weak match areas:** Modern warehouse/orchestration stack — dbt, Snowflake, Databricks, Airflow, Spark, BigQuery at scale, Kafka/streaming; cloud data engineering certifications (AWS/Azure/GCP); Kubernetes/containerized deployment; deep MLOps tooling (MLflow, feature stores); front-end frameworks. Treat these as honest gaps: a posting built primarily on them scores low here rather than being talked up.
 
 ### 2. Experience Match (0-100)
 Does work history align with what they're looking for? Match on the function and nature of the work performed, not the literal job title - a "Data Consultant" and a "Data Scientist" role can be functionally identical.
@@ -74,9 +169,11 @@ Does work history align with what they're looking for? Match on the function and
 | 40-59 | Adjacent experience, would need to make the case |
 | 0-39 | Unrelated experience |
 
-**Strong:** [YOUR_DIRECT_EXPERIENCE_DOMAINS]
-**Moderate:** [YOUR_ADJACENT_EXPERIENCE]
-**Entry-level:** [ROLES_WITH_LIMITED_EXPERIENCE]
+**Strong:** Analytics engineering and senior data analysis; BI development and platform rollout; analytics consulting and client-facing engagements; financial services (credit origination, AML, retail banking, credit unions); contact-center and queue optimization analytics; marketing and customer analytics (CAC, LTV, ROI, funnel, cohort); people/HR analytics; standing up an analytics function from zero
+
+**Moderate:** Applied AI / LLM pipeline work (production evidence via FII Guia and Afiniti Intelligence, but no formal AI engineering title); data team leadership; pre-sales solutions engineering; product analytics
+
+**Entry-level:** Platform/infrastructure data engineering on the modern stack; software engineering roles; ML research; data science / statistical modeling roles (a governing Step 1 skip); roles requiring formal DS credentials as a hard gate. Also note: ~20 years of experience means a mid-level posting is a *downward* mismatch, not a safe fallback — score it low on alignment even when the skills match easily.
 
 ### 3. Behavioral/Culture Fit (0-100)
 Does the role and company culture match the behavioral profile?
@@ -91,10 +188,15 @@ Does the role and company culture match the behavioral profile?
 **Red flags to research:** Department disorganization, work dominated by maintenance over development, poor chemistry with leadership, culture mismatches. Check reviews, media coverage, LinkedIn connections, and network contacts for insider perspective.
 
 ### 4. Location & Logistics (Pass/Fail + Notes)
-- Within commute range: PASS
-- Remote with occasional office: PASS
-- Requires relocation: FAIL (deal-breaker)
-- Frequent international travel: FLAG (discuss with user)
+
+Two tracks, both from São Paulo, Brazil (UTC−3). Work authorization is Brazil only (see governing rules, updated 2026-10-16).
+
+- **BR-local track:** São Paulo on-site, hybrid or remote: PASS (weigh presence against challenge + comp; travel is fine). CLT preferred; Brazilian employer on PJ: FAIL unless exceptional (Step 1.5).
+- **Cross-border track:** fully remote, hires from Brazil / LATAM / globally via contractor, PJ or EOR: PASS.
+- Remote but restricted to a country/region other than Brazil: FAIL (the most common false positive on LinkedIn; always read the eligibility line, not just the word "Remote")
+- On-site or hybrid outside São Paulo, or relocation required: FAIL (relocation declined at setup)
+- Time zone: Americas (EST through PST) PASS; PST afternoons/evenings in SP are a positive. European core hours: FAIL unless a premium is offered. APAC core hours: FLAG.
+- Employment mechanics: always note CLT / PJ / international contractor / EOR. It is material for comp (Step 6 of the governing rules).
 
 ### 5. Career Alignment & Motivation (0-100)
 Does this role advance career goals and contain tasks that energize?
@@ -107,19 +209,21 @@ Does this role advance career goals and contain tasks that energize?
 | 0-39 | Dead end or backwards step |
 
 **Career goals:**
-- [YOUR_CAREER_GOAL_1]
-- [YOUR_CAREER_GOAL_2]
-- [YOUR_CAREER_GOAL_3]
+- Target **hands-on Lead / Manager of Data-BI-Analytics** roles that pair strategy with hands-on delivery and business translation. On the **BR track** there is no step-down (skip Associate/Junior Manager and mid levels). On the **cross-border remote track** a senior IC title (Senior Data Analyst, Analytics Engineer, Analytics Lead) is expected and scores normally, not as a downgrade.
+- Analytics-engineering roles where dbt + cloud warehouse + orchestration is the core are a SKIP per governing Step 2 (light shot only if everything else is perfect)
+- Two markets: **BR-local** at top payers (big-tech SP, top fintechs/banks) and **cross-border remote** (US/LATAM contractor). Compensation floor R$29k/month CLT or ~US$7k/month contractor
+- Keep building **production LLM/AI work** (the FII Guia and Afiniti Intelligence line of work) as a growing share of the role, formalized by the UT Austin GenAI post-grad
+- Analytics **consulting / solutions engineering** as an equally valid track, where client-facing engagement work and building from zero are the core of the job
 
 **Motivation filter:** Evaluate not just whether you *can* do the tasks, but whether the tasks will *energize* you. Consider:
-- Tasks that energize: [YOUR_ENERGIZING_TASKS]
-- Tasks that drain: [YOUR_DRAINING_TASKS]
+- Tasks that energize: building analytics capability from zero; owning a problem end to end from business question to shipped result; hands-on SQL and Python; designing and validating LLM pipelines; work whose outcome is measurable in revenue; direct contact with the business stakeholder or client *[inferred from CV — confirm]*
+- Tasks that drain: full-time people management with no individual contribution; narrow scope inside a large platform team; maintenance-dominated work with no build component; layers of process between the analyst and the stakeholder *[inferred from CV — confirm]*
 - Non-task factors: leadership style, department culture, company values, degree of autonomy
 
 **Life situation alignment:** Consider personal constraints:
-- **Security**: [YOUR_FINANCIAL_SITUATION_CONTEXT]
-- **Flexibility**: [YOUR_SCHEDULE_CONSTRAINTS]
-- **Professional development**: [YOUR_GROWTH_PRIORITIES]
+- **Security**: Currently employed at Afiniti and running Evolve Analytics, so this is a search from a position of strength, not urgency. A move should be a clear step up in scope, compensation or market — a lateral move is not worth the disruption. Floor: R$29k/month CLT (PJ equivalent with a ~25–35% gross-up); US contractor target ~US$7k/month (band 6–7.5k). Anchor on his number and never lower it by reflex after an "exceeds budget" rejection.
+- **Flexibility**: Based in São Paulo (UTC−3). On-site/hybrid in SP acceptable for BR-local roles. Americas time zones (EST through PST) fine; European hours only with a premium. Note whether a role hires via CLT, PJ, international contractor or EOR.
+- **Professional development**: Deepening production AI/LLM engineering is the priority growth axis (UT Austin post-grad runs through 2026). Secondary priority is closing the modern-data-stack gap identified in `02-behavioral-profile.md` — dbt, Snowflake/Databricks, Airflow — since it is the most likely screening filter for remote-international analytics engineering roles. A role that pays for or builds this exposure scores higher.
 
 ### 6. Salary Benchmark (Optional)
 

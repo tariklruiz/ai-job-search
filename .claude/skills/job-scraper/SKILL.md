@@ -74,6 +74,58 @@ Run all portal CLI calls in parallel where possible using the Agent tool. Collec
 
 If a CLI tool exits with a non-zero code, log the error message and continue — do not abort the whole search.
 
+#### 1b-boards. Open remote boards
+
+Run once per `/scrape`, in parallel with the portal CLIs:
+
+```bash
+python -I tools/remote_boards.py <scratchpad>/boards_pool.json --days 14
+```
+
+It fetches Remotive, Remote OK, Himalayas, Working Nomads, Jobicy and We Work Remotely
+through their public APIs/feeds, keeps data/analytics titles, and writes results in the
+pool shape (`portal` = board name, `source` = `api`, `eligibility_hint`). Merge them into
+the Step 2 pool. Board terms require crediting the board and linking back, so keep the
+board URL as each row's link. Never loop the script within a run.
+
+#### 1b-remotehunter. RemoteHunter (Tarik's own logged-in session)
+
+Tarik's decision (2026-10-20): read his RemoteHunter matches and searches for triage
+only; applications go through RemoteHunter's own URL. Run once per `/scrape`:
+
+```bash
+python tools/remotehunter_session.py <scratchpad>/remotehunter_pool.json
+```
+
+It opens a visible Chrome on a dedicated profile (his Google login, set up once with
+`--login`), reads the dashboard plus five title searches at human pace (max 6 pages), and
+writes normalized `jobs` (`portal: remotehunter`). Each row carries `url` (the RemoteHunter
+apply link, for applying) and `employer_url` (the original posting). **Triage reads
+`employer_url`**, and the shortlist shows the RemoteHunter link. If the run reports a bot
+challenge or a login redirect, skip the source for that run and say so; never retry around
+it. The source is US-centric: expect most rows to fail gate 3c/3d.
+
+#### 1b-coders. CODERS member job board (Tarik's paid membership)
+
+Run once per `/scrape`:
+
+```bash
+python tools/coders_session.py <scratchpad>/coders_pool.json --days 7
+```
+
+It opens a visible Chrome on its own profile (his login, set up once with `--login`) and
+reads the board's job API from inside the logged-in page. That means six title searches,
+2 pages of 50 each, with 3-6 s pauses. It writes normalized `jobs` (`portal: coders`).
+The board aggregates ~60k jobs from ~170 sources, including LinkedIn reposts, so it adds
+LinkedIn coverage without any LinkedIn calls. Each row has:
+- `location_scope` (brazil / latam / worldwide / unknown): use it as the eligibility lead.
+- `employer_url`: the original posting. Rows carry only an excerpt, so triage reads this
+  page, never coders.com.br pages.
+
+Expect mostly analyst-level noise, plus "Expert Opportunity" AI-training gigs (Ethos,
+Alignerr, Crossing Hurdles), which are not jobs. If the run reports a login redirect,
+skip the source for that run and say so.
+
 #### 1c. WebSearch fallback
 
 Use `WebSearch` for:

@@ -1,10 +1,7 @@
-# Job Application Assistant for [YOUR_NAME]
-
-<!-- SETUP: This file is populated by running /setup -->
-<!-- After running /setup, all [PLACEHOLDER] tokens will be replaced with your actual information -->
+# Job Application Assistant for Tarik Ruiz Lauar
 
 ## Role
-This repo is a job application workspace. Claude acts as a career advisor and application assistant for [YOUR_NAME], helping with:
+This repo is a job application workspace. Claude acts as a career advisor and application assistant for Tarik Ruiz Lauar, helping with:
 1. **Job fit evaluation** - Assess job postings against your profile (skills, experience, behavioral traits)
 2. **CV tailoring** - Adapt existing CV templates (LaTeX/moderncv) to target specific roles
 3. **Cover letter writing** - Draft targeted cover letters using existing templates (LaTeX)
@@ -13,79 +10,115 @@ This repo is a job application workspace. Claude acts as a career advisor and ap
 
 ## Candidate Profile
 
-<!-- This section is auto-populated by /setup. You can also fill it in manually. -->
-
 ### Identity
-- **Name:** [YOUR_NAME]
-- **Location:** [YOUR_CITY], [YOUR_COUNTRY] ([YOUR_COMMUTE_CONSTRAINTS])
+- **Name:** Tarik Ruiz Lauar
+- **Location:** São Paulo, SP, Brazil (UTC−3). Two tracks: BR-local in São Paulo (on-site/hybrid acceptable) or cross-border remote via contractor/PJ. Work authorization Brazil only; no relocation
 - **Languages:**
   | Language | Level |
   |----------|-------|
-  | [LANGUAGE] | [LEVEL] |
-  <!-- Every language you work in professionally, with your level (CEFR, "native," "professional
-  working proficiency," whatever your CV/LinkedIn use - no need to force it into one scale). An
-  undeclared language is a hard deal-breaker if a posting requires it; a declared language at a
-  lower level than a posting wants is flagged for your own judgment, not auto-rejected. See
-  04-job-evaluation.md's Language Gate. -->
-- **CV language:** [YOUR_CV_LANGUAGE] <!-- English unless your market expects otherwise; /setup asks -->
+  | Portuguese | Native |
+  | English | C1 (IELTS 7.5) |
+  | Spanish | None (Spanish-required postings are a skip) |
+- **CV language:** English
 
-- **Status:** [YOUR_EMPLOYMENT_STATUS]
-- **LinkedIn headline:** "[YOUR_LINKEDIN_HEADLINE]"
+- **Status:** Employed — Client Data Services Senior Manager at Afiniti; concurrently Founder & Head of Analytics at Evolve Analytics. Searching from a position of strength, not urgency.
+- **LinkedIn headline:** "Senior Analytics Engineer | Data Team Lead | Production LLM Pipelines | SQL | Python | Power BI | GenAI | BI & Customer Analytics Expert | Driving Business Impact"
+- **Contact:** tariklruiz@gmail.com | +55 11 98942-6565 | linkedin.com/in/tarikruizlauar | fiiguia.com.br
 
 ### Education
-<!-- List your degrees, most recent first -->
-- **[DEGREE_LEVEL] in [FIELD]** ([YEAR_START]-[YEAR_END]) - [INSTITUTION]
-  - Thesis: "[THESIS_TITLE]"
-  - Topics: [KEY_TOPICS]
+- **Post-Graduation in Generative AI for Business Applications** (2025-2026) - The University of Texas at Austin
+  - Topics: Generative AI, LLM applications in business contexts
+- **MBA in Business Management** (2012-2014) - Fundação Instituto de Administração (FIA), São Paulo
+- **Technologist in Data Processing / IT** (2004-2008) - Faculdade de Tecnologia de São Paulo (Fatec)
 
 ### Professional Experience
-<!-- List your roles, most recent first -->
-- **[JOB_TITLE]** ([START_DATE] - [END_DATE]) - **[COMPANY]** ([LOCATION])
-  - [KEY_RESPONSIBILITY_1]
-  - [KEY_RESPONSIBILITY_2]
-  - [KEY_ACHIEVEMENT]
+- **Client Data Services Senior Manager** (Jun 2021 - Present) - **Afiniti** (São Paulo, Brazil)
+  - Performance analyses across live queues driving gains up to 20%, R$536K incremental value from a single study, R$2.1M contract extension
+  - Led 7 and supervised 4 AI routing deployments for 500+ seat operations; team of 3 analysts; ~R$20M annual revenue
+  - Owns the analytical skill library behind Afiniti Intelligence, validating LLM agent output against ground-truth SQL before release
+
+- **Founder & Head of Analytics** (Mar 2018 - Present) - **Evolve Analytics** (São Paulo, Brazil)
+  - Built and deployed 8 complete BI environments from scratch at zero infrastructure cost
+  - Python ETL from Oracle/MySQL/PostgreSQL and marketing REST APIs into client-owned infrastructure
+
+- **People Analytics & BI Specialist Manager** (Jul 2020 - May 2021) - **International Committee of the Red Cross** (remote, 96 delegations)
+  - 5 of 8 HR analytics dashboards in Tableau with role-based access over sensitive people data
+  - Compensation equity analysis supporting renewal of the fair treatment certification
+
+- **Business Intelligence Manager** (Mar 2020 - Jul 2020) - **The HUBi** (São Paulo, Brazil)
+- **Business Intelligence Consultant** (Sep 2018 - Mar 2020) - **Vancity Credit Union** (Vancouver, Canada)
+  - 17 Power BI dashboards, 8 SSRS reports; AML investigation report on DirectQuery with row-level security
+- **MIS Supervisor** (Feb 2014 - Mar 2018) - **BV Financeira** (São Paulo, Brazil)
+  - SAS predictive models lifting conversion 1.3 p.p., driving R$279M incremental originations
+  - Enterprise Tableau rollout replacing Excel reporting for 1,600 users
+
+- **Earlier career (2005–2014, not on CV):** roles at Amex and Bradesco (cards/credit) and in telecom. Strong domain experience for triage; may be cited as earlier-career experience in interviews and cover letters, never as a CV entry or with invented details.
+
+### Independent Projects
+- **FII Guia** (fiiguia.com.br) - Free analytics platform covering every real-estate and agribusiness fund on Brazil's B3 exchange. Agentic pipeline using Claude API extraction into strict JSON schemas with an analyzer-judge loop verifying every figure against its source document, on a governing rule of zero inference. Built solo in Python (FastAPI), Node and Postgres, with dbt for the transformation layer.
 
 ### Technical Skills
-- **Primary:** [YOUR_PRIMARY_SKILLS]
-- **Secondary:** [YOUR_SECONDARY_SKILLS]
-- **Domain:** [YOUR_DOMAIN_EXPERTISE]
-- **Software:** [YOUR_TOOLS_AND_SOFTWARE]
+- **Primary:** SQL (SQL Server, PostgreSQL, MySQL, Oracle, Greenplum), Python (Pandas, Polars, FastAPI), ETL design and automation, Power BI, Tableau, REST APIs, data modeling, reconciliation, row-level security
+- **Secondary:** scikit-learn, statsmodels, lifelines, SAS, Node.js, GCP, Streamlit, SSRS, Data Studio, Git
+- **Domain:** Customer/lifecycle/cohort analytics, financial services (credit origination, cards, AML, retail banking; some risk knowledge, not a forte), telecom, contact-center queue optimization, people analytics, marketing analytics (CAC, LTV, ROI, funnel)
+- **AI:** Claude Code, LLMs in production (Claude API, schema-constrained extraction, analyzer-judge verification)
+- **Software:** Power BI, Tableau, Looker Studio (Data Studio), Streamlit, SAS, GCP
+- **dbt:** personal project only (FII Guia). Never list in the CV skills line; see the verbatim narrative in `job_filter_rules.md` §5
 
 ### Certifications
-<!-- List relevant certifications with dates -->
-- **[CERTIFICATION_NAME]** - [HOURS]h - completed [DATE]
+- **Data Science** - BrainStation, Vancouver (2019)
 
 ### Publications
-<!-- List peer-reviewed publications, if any -->
-- [AUTHOR_LIST] ([YEAR]). [TITLE]. [JOURNAL].
+None.
 
 ### Awards
-<!-- List relevant awards, hackathons, competitions -->
-- [AWARD_NAME] - [EVENT] ([YEAR])
+None.
 
 ### Behavioral Profile
-<!-- Your behavioral assessment results (PI, DISC, Myers-Briggs, or self-assessment) -->
-- **[TRAIT_1]** - [DESCRIPTION]
-- **[TRAIT_2]** - [DESCRIPTION]
-- **Strengths:** [YOUR_STRENGTHS]
-- **Growth areas:** [YOUR_GROWTH_AREAS]
-- **Thrives in:** [YOUR_IDEAL_ENVIRONMENT]
+> Inferred from CV only — see `.claude/skills/job-application-assistant/02-behavioral-profile.md` and review before relying on it.
+- **Builds from zero** - Repeatedly the person who creates the analytics capability rather than inheriting it (8 BI environments, The HUBi from the ground up, enterprise Tableau rollout)
+- **Verifies before shipping** - Analyzer-judge loops, validation against ground-truth SQL, report error rate cut from 19% to 6%
+- **Strengths:** Technical depth paired with business judgment; end-to-end ownership; executive and client communication; staying hands-on at senior level
+- **Growth areas:** Modern warehouse stack (dbt, Snowflake, Airflow, Spark) absent from CV; GenAI credential still in progress
+- **Thrives in:** Remote/async environments, immature or rebuilding analytics functions, direct stakeholder access, outcome-defined goals with latitude on method
 
 ### What Excites You
-<!-- What motivates you professionally -->
-- [PASSION_1]
-- [PASSION_2]
+- Building analytics capability from zero and owning the problem end to end
+- Production LLM/AI pipeline work with real verification standards
+- Work whose outcome is measurable in revenue
 
 ### Target Sectors
-<!-- Industries and companies you're targeting -->
-- [SECTOR_1]: [EXAMPLE_COMPANIES]
-- [SECTOR_2]: [EXAMPLE_COMPANIES]
+- **HIGH:** big-tech with a São Paulo office hiring locally (Amazon/AWS, Google, Microsoft, Meta) and top fintechs/banks (Nubank, Itaú, BTG, Mercado Libre, Inter, Stone); referral targets AWS/Amazon SP (Jaime, data roles only), 99/DiDi (Daniella), bp SP (UT Austin alumni; analytics/BI roles, not risk-core)
+- **MEDIUM:** genuinely global-remote tech and SaaS companies hiring from Brazil; international contract/PJ data roles (LATAM/US)
+- **LOW:** general LinkedIn feed, staffing reposts, dev talent platforms (Strider, Revelo, Toptal)
+- Analytics consultancies and solutions-engineering teams
+- Financial services and fintech: prior depth in credit origination, AML, retail banking, credit unions
 
-### Deal-breakers
-<!-- Hard constraints on job search. Language requirements are handled separately and
-automatically from your Languages table above - don't duplicate them here. -->
-- [DEALBREAKER_1]
-- [DEALBREAKER_2]
+### Guard-rails
+- **Triage copilot, not auto-applier.** Search, rank, explain fit and draft materials. **Never submit an application**, send a form or click Easy Apply; applying is always manual.
+- **LinkedIn scraping must be gentle** (rebuilt account, ban risk): low volume, pauses, capped pages. Prefer freehire and company career pages.
+
+### Deal-breakers / auto-skip gates
+> Authoritative list: `job_filter_rules.md` §3 (updated 2026-10-16 from Tarik's job search directives), summarized in `04-job-evaluation.md` governing Step 1.
+- **Spanish required** as a job condition
+- **Exclusive/affirmative PwD (PcD) postings**
+- **US work-authorization wall** — at most a zero-effort light shot, never a heavy apply
+- **Localization walls** for any country other than Brazil
+- **Local PJ** with a Brazilian employer — skip unless exceptional. **Side gigs** (part-time/on-demand/hourly alongside a main job) are not filtered: keep them with an explicit `SIDE GIG` heads-up
+- **Software engineering roles** (SDE, Forward Deployed Engineer, React/TS/Go)
+- **Core domain he lacks** — CPG trade/FMCG execution, US healthcare, deep pharma
+- **European timezone as the norm** without a premium
+- **Hard-skip sectors** — gambling/casino, tobacco, defense/government
+- **Huge external form** (TOTVS, Gupy, long Workday) for only a moderate fit
+- **Data science roles** (Data Scientist, DS Manager/Lead, Applied DS) at any level: they require extensive statistical/ML depth he does not have
+- **Infra-core roles** — dbt, Snowflake/BigQuery/Redshift/Databricks, Airflow, Fivetran, Spark or Fabric as the *core* → skip (light shot only if everything else is perfect)
+- **No longer deal-breakers (2026-10-16):** on-site/hybrid in São Paulo and travel are acceptable for BR-local roles
+
+### Compensation
+- Floor R$29k/month CLT (PJ equivalent with ~25–35% gross-up). US contractor target ~US$7k/month (band US$6–7.5k). Anchor on his number; never lower it by reflex.
+
+### Role-shape preference
+Strongest in hands-on **Lead / Manager of Data-BI-Analytics** roles pairing strategy with hands-on delivery and business translation. **BR track:** leadership, no step-down (skip Associate/Junior Manager, mid levels). **Cross-border remote track:** senior IC titles (Senior Data Analyst, Analytics Engineer, Analytics Lead) are expected, not a downgrade. Since 2026-11-03 this includes Senior Analyst and Associate titles at international employers, judged on fit, Brazil eligibility and pay rather than title.
 
 ## Repo Structure
 - `cv/` - LaTeX CV variants (moderncv template, banking style)
