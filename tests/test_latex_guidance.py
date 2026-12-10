@@ -307,6 +307,10 @@ class TestCventryWidth(unittest.TestCase):
         self.assertIn(r"\begin{tabular*}{\linewidth}", text, name)
         self.assertIn(r"\begin{minipage}{\linewidth}", text, name)
         self.assertNotIn(r"{\maincolumnwidth}", text, name)
+        # The row breaks must be \\ (a lone \ before } or % escapes it, the braces stop
+        # balancing and lualatex dies with "File ended while scanning use of \@xargdef").
+        for row_end in (r"{\bfseries #5}\\}%", r"{\itshape #2}\\%", r"\else{\\%"):
+            self.assertIn(row_end, text, name)
         lines = text.splitlines()
         style_at = next(i for i, l in enumerate(lines) if r"\moderncvstyle" in l)
         override_at = next(i for i, l in enumerate(lines) if r"\renewcommand*{\cventry}" in l)

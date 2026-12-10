@@ -64,11 +64,11 @@ A compile that stops on ``! LaTeX Error: File `<file>' not found`` (a `.sty` or 
       and
       test {\ifstrempty{#5}}}%
       {}%
-      {{\bfseries #4} & {\bfseries #5}\}%
-    {\itshape #3\ifstrempty{#6}{}{, #6}} & {\itshape #2}\%
+      {{\bfseries #4} & {\bfseries #5}\\}%
+    {\itshape #3\ifstrempty{#6}{}{, #6}} & {\itshape #2}\\%
   \end{tabular*}%
   \ifx&#7&%
-  \else{\%
+  \else{\\%
     \begin{minipage}{\linewidth}%
       \small#7%
     \end{minipage}}\fi%
