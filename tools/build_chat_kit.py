@@ -167,7 +167,11 @@ def main(argv: list[str] | None = None) -> int:
     stale = []
     for name, content in files.items():
         path = OUT_DIR / name
-        current = path.read_text(encoding="utf-8") if path.exists() else None
+        # Normalise line endings: a Windows checkout with core.autocrlf turns
+        # the committed LF files into CRLF, which is not a content change.
+        current = (
+            path.read_text(encoding="utf-8").replace("\r\n", "\n") if path.exists() else None
+        )
         if current != content:
             stale.append(name)
             if not args.check:
