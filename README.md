@@ -3,21 +3,16 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/ai-job-search-dev/ai-job-search/actions/workflows/ci.yml"><img src="https://github.com/ai-job-search-dev/ai-job-search/actions/workflows/ci.yml/badge.svg" alt="CI" height="20"></a>
-  &nbsp;
   <a href="https://claude.com/claude-code"><img src="https://img.shields.io/badge/built_on-Claude_Code-2A9D8F?style=flat" alt="Built on Claude Code" height="20"></a>
   &nbsp;
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2A9D8F?style=flat" alt="MIT license" height="20"></a>
 </p>
 
 <p align="center">
-  <a href="https://trendshift.io/repositories/43622?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-43622" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/43622/daily" alt="MadsLorentzen%2Fai-job-search | Trendshift" width="250" height="55"/></a>
-</p>
-
-<p align="center">
-  An AI-powered job application framework built on <a href="https://claude.com/claude-code">Claude Code</a>.<br>
-  Fork it, fill in your profile, and let Claude evaluate job postings, tailor your CV,<br>
-  write cover letters, and prepare you for interviews.
+  An AI-powered job application assistant, maintained by <a href="https://www.linkedin.com/in/tarikruizlauar">Tarik Ruiz Lauar</a>.<br>
+  Evaluate job postings, tailor your CV, write cover letters and prepare for interviews,<br>
+  with <a href="https://claude.com/claude-code">Claude Code</a> or straight from ChatGPT, Gemini or claude.ai.<br>
+  <sub>A fork of <a href="https://github.com/MadsLorentzen/ai-job-search">ai-job-search</a>, created by Mads Lorentzen.</sub>
 </p>
 
 <p align="center">
@@ -30,35 +25,29 @@
   <a href="#customization"><b>Customization</b></a>
   &nbsp;&nbsp;&nbsp;
   <a href="SETUP.md"><b>Setup guide</b></a>
+  &nbsp;&nbsp;&nbsp;
+  <a href="chat/README.md"><b>Chat kit</b></a>
 </p>
+
+## About this fork
+
+I built this fork on top of [MadsLorentzen/ai-job-search](https://github.com/MadsLorentzen/ai-job-search), the original framework, while running my own daily cross-border job search from Brazil. It keeps the full upstream workflow and adds what that search taught me:
+
+| Addition | What you get |
+|---|---|
+| 💬 [Chat kit](chat/README.md) ([PT](chat/LEIAME.md)) | Use the assistant in **ChatGPT, Gemini or claude.ai** with no install: instructions in English and Portuguese, knowledge files, a fact sheet and an application log template. Built from the same rule files as the agent version. |
+| 🌎 Remote eligibility check | "Remote" and "anywhere" are not treated as "open to your country". Each posting is read as eligible, restricted or unstated before it gets a score. |
+| 🎯 Gap and effort rules | Missing one or two skills you can learn on the job: apply. The missing skill *is* the job: skip. Effort follows the verdict: a tailored application, a base CV with a new headline, or a one-line skip. |
+| ✋ Nothing cut without consent | When a CV runs past two pages, `/apply` proposes cuts and removes only what you approve. |
+| 🗣️ Forms and interviews | Screening questions (salary anchor, real education level, truthful eligibility), the same numbers everywhere, a 60 to 90 second opening, answer rules, referrals and rejections. |
+| 📓 [Field notes](docs/field-notes.md) | Numbers and lessons from months of daily runs: which skip gates fire, which sources hold up, and how few postings are worth a full application. |
+
+The rest of this README follows the original project's documentation.
 
 > [!NOTE]
 > This is an independent open-source project and is not affiliated with, endorsed by, sponsored by, or maintained by Anthropic. Anthropic and Claude Code are referenced only to describe the toolchain this workflow uses.
 >
-> This project has **no affiliated cryptocurrency, token, or paid sponsorship program**. Anything claiming otherwise is unauthorized and should be treated as a scam. The only ways to support the project are the Ko-fi link below and contributing on GitHub.
-
-## Does it actually work?
-
-I'm a geophysicist by training. When my position was cut in late 2025, I built this framework to run my own job search - the same `/scrape`, `/apply`, and `/interview` workflow in this repo, used weekly, on my own career. I was upfront about it with every employer I spoke to, and instead of counting against me, it usually sparked a genuine technical conversation.
-
-<p align="center">
-  <img src="assets/readme/letters.svg" alt="69 envelopes for 69 tailored applications. 20 of them light up as first interviews, and one is sealed as the signed contract." width="100%">
-</p>
-
-Sixty-nine tailored applications, twenty first interviews, and one signed contract later, I started as an AI engineer in June 2026. People kept asking whether this actually works. It got me hired. Now it's yours.
-
-*The longer version, including the full application funnel, is on [LinkedIn](https://www.linkedin.com/in/mads-lorentzen/).*
-
-<p align="center">
-  <i>Did this save you a Sunday of cover-letter writing? Consider a coffee.<br>
-  Did it land you the job? Maybe two.</i> ☕
-</p>
-
-<p align="center">
-  <a href="https://ko-fi.com/madslorentzen">
-    <img src="https://storage.ko-fi.com/cdn/kofi3.png?v=6" alt="Buy me a coffee at ko-fi.com" height="40">
-  </a>
-</p>
+> This project has **no affiliated cryptocurrency, token, or paid sponsorship program**. Anything claiming otherwise is unauthorized and should be treated as a scam. The only way to support the project is contributing on GitHub.
 
 ## What this is
 
