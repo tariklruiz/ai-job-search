@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="#choose-your-tool"><img src="https://img.shields.io/badge/works_with-Claude_Code_%7C_Codex_%7C_Gemini_%7C_ChatGPT-2A9D8F?style=flat" alt="Works with Claude Code, Codex, Gemini and ChatGPT" height="20"></a>
+  <a href="#choose-your-tool"><img src="https://img.shields.io/badge/works_with-Claude_Code_%7C_Codex_%7C_Gemini_%7C_ChatGPT_%7C_Instinct_%7C_Muse-2A9D8F?style=flat" alt="Works with Claude Code, Codex, Gemini, ChatGPT, Instinct and Muse" height="20"></a>
   &nbsp;
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2A9D8F?style=flat" alt="MIT license" height="20"></a>
   &nbsp;
