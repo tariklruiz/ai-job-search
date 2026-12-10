@@ -6,6 +6,8 @@
   <a href="https://claude.com/claude-code"><img src="https://img.shields.io/badge/built_on-Claude_Code-2A9D8F?style=flat" alt="Built on Claude Code" height="20"></a>
   &nbsp;
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2A9D8F?style=flat" alt="MIT license" height="20"></a>
+  &nbsp;
+  <a href="https://github.com/sponsors/tariklruiz"><img src="https://img.shields.io/badge/sponsor-tariklruiz-EA4AAA?style=flat&logo=githubsponsors&logoColor=white" alt="Sponsor tariklruiz on GitHub" height="20"></a>
 </p>
 
 <p align="center">
@@ -47,7 +49,7 @@ The rest of this README follows the original project's documentation.
 > [!NOTE]
 > This is an independent open-source project and is not affiliated with, endorsed by, sponsored by, or maintained by Anthropic. Anthropic and Claude Code are referenced only to describe the toolchain this workflow uses.
 >
-> This project has **no affiliated cryptocurrency, token, or paid sponsorship program**. Anything claiming otherwise is unauthorized and should be treated as a scam. The only way to support the project is contributing on GitHub.
+> This project has **no affiliated cryptocurrency, token, or paid sponsorship program**. Anything claiming otherwise is unauthorized and should be treated as a scam. The only ways to support the project are [sponsoring the maintainer on GitHub](https://github.com/sponsors/tariklruiz) and contributing on GitHub.
 
 ## What this is
 
