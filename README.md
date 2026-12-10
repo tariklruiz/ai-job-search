@@ -76,6 +76,8 @@ The framework encodes career guidance best practices, including structured evalu
 
 > 🎥 **Prefer to see it in action first?** [The Next New Thing did a hands-on walkthrough](https://www.youtube.com/watch?v=HoVxjMNFYv4) of how the workflow is actually used, from setup to a finished application (recorded August 2026 - commands may have evolved since).
 
+> 💬 **Only use ChatGPT, Gemini or claude.ai?** The [chat kit](chat/README.md) sets up the same evaluation, CV, cover letter, form and interview rules as a custom assistant in your chat app, in English or Portuguese. No install needed; it handles one posting at a time, without scraping or the LaTeX pipeline.
+
 ### What you need
 
 | | |
