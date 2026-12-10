@@ -36,6 +36,18 @@ Some permits limit *hours* or *start date* (a student visa with a term-time cap,
 
 - **Permit limits:** [YOUR_PERMIT_TIMING_LIMITS]
 
+### Remote postings: where can the candidate work from?
+
+For a remote role at an employer in another country, the question is not permits but **location eligibility**. "Remote", "Americas", "anywhere" and "global" do not guarantee the candidate's country. Read in this order: work model and location, contract type (employee or contractor) and channel, then the eligibility wording, and classify:
+
+| Posting wording | Tag |
+|-----------------|-----|
+| Names the candidate's country or region, or says worldwide with no restriction | **Eligible** |
+| Names places, none of which include the candidate's country (US-only, UK-only, "EU timezone required", "must reside in X") | **Restricted: skip** |
+| Silent, or only "remote" | **Unstated: proceed, but confirm in the form or with the recruiter before heavy effort** |
+
+A form question such as "Are you legally authorized to work in the United States for any employer?" inside an otherwise "remote" posting makes it US-only. A posting that requires working hours in a far-off timezone as the norm counts as restricted unless the candidate has said they accept it.
+
 ## Language Gate — run before scoring
 
 This gate checks a posting's language requirements against what the candidate actually speaks. It is not one of the five Scoring Dimensions below - it runs before them, structured the same way as the Eligibility Gate above: read the posting, classify against profile data, and treat a hard mismatch as FAIL before scoring. Its verdict is tracked downstream: `/rank` records the result as `language_gate` (PASS/FAIL/FLAG) with a supporting `language_note`, persists both into `seen_jobs.json`, and treats a FAIL as a shortlist veto; `/scrape` surfaces the flag in its results table and carries a language-override rule for postings whose ad language differs from the role's working language. `/apply`'s language detection (Step 1, which extracts a posting's required language generically) feeds this same check.
@@ -254,6 +266,36 @@ consumer benefits.
 - **Moderate Fit** (45-59): Consider carefully, discuss with user
 - **Weak Fit** (30-44): Probably skip unless strategic reasons
 - **Poor Fit** (<30): Skip
+
+## Decision rule: a learnable gap vs "the gap is the job"
+
+Score the body of the posting, not its title: similar titles hide different cores (platform engineering, market research, paid media, product management). Then separate core requirements from nice-to-haves. A tool listed as nice-to-have is not a barrier; the same tool as the job itself is.
+
+- **One or two missing items that can be learned on the job:** apply. Let the company decide.
+- **The role requires delivering from day one on a stack or domain the candidate would learn from scratch:** skip. The gap *is* the job, and no cover letter fixes it.
+- **Level below the candidate's current one** in their local market: usually skip. A senior individual-contributor title at a remote international employer is often the normal entry point and need not be a step down; ask the user how they treat each market and record it in the profile.
+- **Pay clearly below the candidate's floor:** skip, unless the user decides otherwise.
+
+## Effort calibration
+
+Match the effort to the verdict, so time goes where the odds are:
+
+| Recommendation | Effort |
+|----------------|--------|
+| **Apply** (Strong / Good Fit, eligible) | Tailored CV, cover letter, company research |
+| **Apply with caveats** (one real gap, unstated eligibility, weaker channel) | Base CV with a tailored headline and summary; letter only if the form asks for one |
+| **Don't apply** | One line with the reason, so the posting never needs a second look |
+
+Flag part-time, hourly or evaluator work as a **side gig** rather than mixing it into the main list. When the full posting cannot be read (blocked page, JavaScript-only board), mark it **check** with its link instead of guessing from the title.
+
+## Posting warning signs (check before scoring)
+
+- **Already applied?** Check `job_search_tracker.csv` for the same company and role first. A **reposted role** the candidate already applied to usually means the application did not advance: don't reapply; look for a referral or a recruiter instead.
+- **Old posting** (several weeks online): the process may be well advanced. Prefer recent postings.
+- **Aggregator listings** that name the wrong company or duplicate a posting. Confirm the real employer.
+- **Application links on domains** unrelated to the company or its applicant-tracking system: do not let the candidate enter personal data there.
+- **Blocking rules** at some employers (e.g. a minimum interval between applications): only a referral opens that door.
+- **Scam signals:** a recruiter email domain that doesn't match the company, requests for payment, requests for ID or bank documents before a formal offer, interviews held only by chat. Stop and warn the user.
 
 ## Pre-Application: Call the Employer (Best Practice)
 

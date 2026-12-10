@@ -66,6 +66,19 @@ These reward **a specific situation over an adjective**. Most applicants submit 
 
 Prefer the version that **maps the candidate's problem onto the employer's problem**, where a truthful mapping exists. That is what "stand out" is actually asking for.
 
+## Field type: screening questions
+
+- **Salary expectation:** a market anchor in the role's currency and contract type (employee salary and contractor rate are different numbers). If the posted range is above the anchor, don't leave money on the table. Avoid giving current salary when the field is optional.
+- **Highest education level:** the real level. A specialization or certificate is not a master's degree.
+- **Eligibility and work authorization:** the truth, even if it disqualifies.
+- **Years of experience with a tool:** must match what the CV shows.
+- **Start availability:** one consistent notice period across every form.
+- **Open questions** ("why our company?"): 3 to 4 sentences, one concrete fact about the candidate tied to something about the company.
+
+## Documents and personal data
+
+Personal documents (ID, proof of address, work records, bank details) are shared only at a verified hiring stage, through the company's own domain or its applicant-tracking system. Company registration details are not given at an initial screen. If a form asks for them early, or lives on an unrelated domain, stop and flag it (see the warning signs in `04-job-evaluation.md`).
+
 ## Output format
 
 Save to a plain `.txt` file the candidate can copy from, alongside their other application material for that employer. One file per employer, containing every field that employer asked for.
@@ -85,3 +98,5 @@ Include:
 - [ ] Word and character counts measured, not estimated
 - [ ] In-progress qualifications described as in progress
 - [ ] `NOTE TO SELF` blocks clearly marked as internal
+- [ ] Numbers, years with each tool, education level and notice period match the CV and every earlier form
+- [ ] After submission, the user records date, channel, confirmation and attached files in the tracker

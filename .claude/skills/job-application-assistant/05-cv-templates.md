@@ -193,6 +193,10 @@ Claiming a credential not yet held is a factual misstatement, and it is the kind
 - Rewrite bullet points to emphasize aspects most relevant to the target role
 - Use 4-6 bullets for most recent role, 3-4 for previous, 2-3 for older
 - **Emphasize measurable results** where possible: "Reduced processing time by X%", "Model adopted by the team"
+- **Bullet = what was done + with which technology + what result**, with a number whenever one exists
+- **Job titles in market wording, but the level never changes.** A title may be rephrased into the term the market searches for (an internal "Insights Partner II" can read "Senior Data Analyst"), but a supervisor stays a supervisor and a manager stays a manager. Background-check and onboarding forms get the official title.
+- **End dates are facts.** A role that ended gets its end date; don't leave "Present" on it, and don't end a role the user says is still active
+- **Years of experience:** if the CV shows only the recent part of a career ("15+ years"), note in the interview prep what the real total is, so the candidate can answer when asked
 
 #### Check tenure against visible output
 

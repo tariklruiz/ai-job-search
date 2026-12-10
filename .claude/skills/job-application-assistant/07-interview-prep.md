@@ -12,6 +12,25 @@ Structure answers as: **Situation** (context), **Task** (your responsibility), *
 
 Keep answers to 1-2 minutes. Be specific. End with what you learned or would do differently.
 
+## Before the Interview
+
+- **Research the interviewer** (education, career, time at the company). A scientist will test method; a business executive will test impact.
+- **Opening pitch, 60 to 90 seconds, in four blocks:** who you are; your strongest case for this role; what you do today; the thread that ties them together. Pause between blocks. Use one number only.
+- **Numbers cheat sheet:** every result, percentage and team size the candidate may quote, copied exactly from the CV, kept in view on video calls. The same number in every channel (see `03-writing-style.md`, rule 7).
+- **Pick 3 to 4 stories** that answer the gaps the role describes, and **list the fragile points** (real CV gaps, numbers the candidate doesn't master) with an honest prepared answer for each.
+
+## Answer Rules
+
+- **Goal → approach → decision criteria → what changed → result,** with the result in one clear sentence. One number per story; details only if asked.
+- **Choice questions:** give the choice first, then the criterion. "It depends" without choosing sounds evasive.
+- **Two-part questions:** answer both parts.
+- **Closed questions** ("do you have experience with X?"): tell the truth, then redirect to the closest real strength.
+- **Explain how results were measured** (control group, significance, out-of-sample validation) when talking about a model or analysis.
+- **"I'd ask an AI" is not a method.** Mention tools as accelerators, never as the answer.
+- **"I don't know"** beats improvising, especially with technical interviewers.
+- **Connect your case to the pain the interviewer describes.** If they tell you their problem, answer with the story that solves it.
+- **Recorded (one-way) interviews:** lead with the conclusion in the first 10 to 15 seconds, follow a structure and signal the end. Speak from memorized beats, not a read script.
+
 ## Ready-Made STAR Examples
 
 <!-- These are populated by /setup from your actual experience. Below are templates showing the format. -->
@@ -96,6 +115,14 @@ Keep answers to 1-2 minutes. Be specific. End with what you learned or would do 
 - If the employer specified a timeline, respect it and wait
 - If no timeline was given and significant time has passed (2+ weeks), a brief call to ask about status is acceptable
 - If you have genuinely new, relevant information to share, a short follow-up is fine
+- **One polite nudge.** Switching channel (email to LinkedIn) can break a silence; a third nudge reads as desperate
+- **After each interview,** record what was asked, what worked, what was missing and any response deadline given. Use it in the next round
+
+### Referrals
+- Ask whether the referrer knows the hiring manager and can talk to them. A referral that only submits a name helps little
+
+### Rejections
+- A boilerplate rejection within a few days is usually an automatic filter, not an evaluation of the profile. Extract the pattern (stack, level, domain, timing) and adjust the triage rather than the candidate's self-image
 
 ### Thank-You Notes
 - When you receive any update (interview invitation, rejection, or status update), send a brief thank-you message
