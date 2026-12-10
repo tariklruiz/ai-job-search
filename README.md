@@ -345,6 +345,8 @@ Upstream moves fast. Rather than pulling raw `master` and hoping, update your fo
 
 ## Tips for better results
 
+> **Searching across borders or outside the default market?** Read the [field notes from a cross-border search from Brazil](docs/field-notes.md): two-market triage, skip gates, eligibility tagging, effort labels and which sources hold up, with numbers from daily runs from August to December 2026.
+
 ### Profile depth matters
 
 The single biggest factor in output quality is how much detail you put into your profile. A thin profile produces generic applications; a detailed one enables genuinely tailored results.
