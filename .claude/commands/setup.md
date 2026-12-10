@@ -436,6 +436,17 @@ Replace all placeholder tokens in the search queries file with the user's actual
   - Priority 3: Adjacent roles they could pivot into
   - Priority 4: Broader roles (wider net)
 
+### 10. Write `job_scraper/config.json`
+Copy `job_scraper/config.example.json` to `job_scraper/config.json` (leave the example untouched) and fill it from the same answers. `/scrape`'s Python tools (`tools/remote_boards.py`, `tools/portal_fallback.py`, `tools/prescreen.py`) read it; nothing in it is specific to one country.
+- `location`: country, its two-letter ISO code, region and city.
+- `eligible_locations`: the words that, in a remote posting's location text, mean the user may apply from where they live: their country in its common spellings (and local-language form), their region (e.g. "LATAM", "EMEA"), and `worldwide`, `anywhere`, `global`. If they need visa sponsorship anywhere, leave out the places that would require it.
+- `search_terms` and `title_include`: the Priority 1-2 role titles from step 9, and the title words that mark an on-topic posting.
+- `title_exclude`: levels below their minimum (e.g. `\\bjunior\\b`, `\\bintern\\b`) and role families they ruled out.
+- `skip_rules`: one named rule per deal-breaker from Section 7 and the work-authorization answers, each a case-insensitive pattern for the posting body: a required language they do not speak, a work-authorization wall for a country they cannot work in, an excluded sector. Delete the shipped examples that do not apply (a US citizen drops the US rule).
+- `career_boards`: leave empty unless they name target employers whose Greenhouse or Ashby board slug you can confirm from the employer's own careers page.
+
+Delete every entry left with a `[YOUR_...]` placeholder rather than guessing; the tools refuse to run on placeholders and say which ones remain.
+
 ---
 
 ## Step 4: Confirm & Next Steps
@@ -453,6 +464,7 @@ Present a summary:
 > - `.claude/skills/job-application-assistant/07-interview-prep.md` - STAR examples from your experience
 > - `cv/main_example.tex` - Your LaTeX CV template
 > - `.claude/skills/job-scraper/search-queries.md` - Job search queries for `/scrape`
+> - `job_scraper/config.json` - Your location, eligible places, title filters and deal-breakers for `/scrape`'s pre-screen
 >
 > **Privacy note:** the files above now contain your personal data and are *tracked by git*.
 > A GitHub fork of the template is always public (forks of public repos cannot be made

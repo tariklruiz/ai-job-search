@@ -300,6 +300,14 @@ Job portal CLIs live in [community-portals](https://github.com/ai-job-search-dev
 
 Give it your local job board's URL. The command investigates the portal (search-URL pattern, result-page structure, robots.txt/access rules), scaffolds a CLI skill with the same structure, commands, and output contract as the community portals, and test-runs a live query before registering anything. Auth-walled portals are declined, and portals with restrictive terms get a prominent personal-use-only warning in the generated skill. The generated skill is market-specific, so contribute it to [community-portals](https://github.com/ai-job-search-dev/community-portals) rather than here; the generator itself is the universal part.
 
+**Sources that need no portal CLI.** Three Python tools (standard library only) widen `/scrape` and work for any country, driven by `job_scraper/config.json`, which `/setup` fills in from your answers:
+
+| Tool | What it adds |
+|---|---|
+| `tools/remote_boards.py` | Remote-job boards with public APIs (Remotive, Remote OK, Himalayas, Working Nomads, Jobicy, We Work Remotely), each tagged `eligible`, `restricted` or `unstated` for where you live |
+| `tools/portal_fallback.py` | The freehire and LinkedIn searches when Bun is not installed (LinkedIn capped at 15 calls a run and stopped at the first block), plus employers' own Greenhouse and Ashby boards |
+| `tools/prescreen.py` | Your title filters and deal-breakers (a work-authorization wall, a language you don't speak, a sector you avoid) applied before anything is scored, with every skip and its reason listed |
+
 Maintaining a fork adapted to your market or language? Add it to the [Community forks & adaptations](https://github.com/ai-job-search-dev/ai-job-search/discussions/78) thread so others can find it.
 
 ### Extending the framework: portals, templates, criteria - and borrowing from other forks
@@ -427,7 +435,9 @@ ai-job-search/
 ├── .github/workflows/upstream-watch.yml  # Weekly upstream triage into a rolling issue (reports only)
 ├── salary_lookup.py                   # Salary benchmarking tool (BYO data)
 ├── tools/
+│   ├── build_chat_kit.py              # Generate chat/knowledge/ from the skill files
 │   ├── check_framework_version.py     # CI check: framework_version bumped when skill files change
+│   ├── check_template_layout.py       # Fail a tailored CV whose template LAYOUT part changed
 │   ├── check_upstream_updates.py      # Preview which personalized files an upstream update touches
 │   ├── convert_salary_excel.py        # Convert salary Excel to JSON
 │   ├── fetch_page.py                  # GET-only browser-header retry for 403s (robots.txt enforced)
@@ -435,16 +445,20 @@ ai-job-search/
 │   ├── job_key.py                     # Canonical job key (company + title slug) shared by /scrape and /rank
 │   ├── lint_skills.py                 # CI lint for skills, commands, settings.json
 │   ├── page_decode.py                 # Decode a saved page by its declared charset (EUC-KR, Shift_JIS, ...)
+│   ├── portal_fallback.py             # freehire/LinkedIn search without Bun, plus Greenhouse/Ashby employer boards
 │   ├── posting_guard.py               # Integrity gate: strip hidden text, flag injection-shaped lines
+│   ├── prescreen.py                   # /scrape pre-screen: title filters, deal-breaker rules, eligibility tags
 │   ├── rank_state.py                  # /rank state: candidates, deadline sweep, apply scores to seen_jobs.json
+│   ├── remote_boards.py               # Remote-job board APIs, filtered and tagged for eligibility
 │   ├── robots_check.py                # Gate the browser-header retry against robots.txt
+│   ├── scrape_config.py               # Loads job_scraper/config.json for the three tools above
 │   ├── scrape_state.py                # /scrape state: candidates, store, history over seen_jobs.json
 │   ├── security_guards.py             # CI guards: permission allow/ask/deny, skill grants, gitignore, manifests
 │   ├── upstream_triage.py             # Sort upstream commits into worth-reviewing vs probably-skip
 │   ├── verify_layout.py               # Measure a compiled PDF's page layout (holes, orphans, footer collisions)
 │   ├── verify_pdf.py                  # Verify a compiled PDF's page count and extractable text
 │   └── README_SALARY_TOOL.md          # Salary tool setup instructions
-├── job_scraper/                       # Scraper state (seen jobs, results)
+├── job_scraper/                       # Scraper state (seen jobs, results) and config.json (search settings)
 ├── gmail_sync/                        # /gmail-sync state (processed message IDs, last sync date)
 ├── upskill/                           # /upskill report output (markdown reports per run)
 ├── job_search_tracker.csv             # Application tracking spreadsheet

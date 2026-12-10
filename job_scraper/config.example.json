@@ -1,0 +1,43 @@
+{
+  "_readme": "Search settings for /scrape's Python tools (tools/remote_boards.py, tools/portal_fallback.py, tools/prescreen.py). /setup copies this file to job_scraper/config.json and fills it in; edit that copy, not this one. Patterns are case-insensitive Python regular expressions. Keys starting with _ are comments.",
+
+  "location": {
+    "country": "[YOUR_COUNTRY]",
+    "country_code": "[XX]",
+    "region": "[YOUR_REGION]",
+    "city": "[YOUR_CITY]"
+  },
+
+  "_eligible_locations": "Words that, in a remote posting's location or restriction text, mean you may apply from where you live: your country in its common spellings, your region, and the worldwide forms. A remote posting naming places, none of them in this list, is tagged restricted.",
+  "eligible_locations": ["[YOUR_COUNTRY]", "[YOUR_REGION]", "worldwide", "anywhere", "global"],
+
+  "_search_terms": "Plain search terms for boards that take a query (Himalayas, freehire, LinkedIn). One term per call; keep it short.",
+  "search_terms": ["[YOUR_PRIMARY_JOB_TITLE]", "[YOUR_SECONDARY_JOB_TITLE]"],
+
+  "_title_include": "A posting is on-topic only if its title matches one of these.",
+  "title_include": ["[YOUR_KEY_TITLE_WORD]"],
+
+  "_title_exclude": "Titles matching any of these are skipped as off-topic, e.g. levels below yours or roles you never want.",
+  "title_exclude": ["\\bintern\\b", "\\bjunior\\b"],
+
+  "_skip_rules": "Deal-breakers read from the posting body. Each rule has a name (shown as the skip reason) and a pattern. Replace these examples with your own; delete the US one if you are authorized to work in the US.",
+  "skip_rules": [
+    {"name": "US work authorization required", "pattern": "(authorized to work in the (us|united states)|us citizens? only|no (visa )?sponsorship|unable to sponsor)"},
+    {"name": "excluded sector", "pattern": "(casino|gambling|sportsbook|tobacco)"}
+  ],
+
+  "remote_boards": {
+    "_boards": "Any of: remotive, remoteok, himalayas, workingnomads, jobicy, wwr. Each is called once or a few times per run, under its own published terms.",
+    "boards": ["remotive", "remoteok", "himalayas", "workingnomads", "jobicy", "wwr"],
+    "_jobicy_geo": "Optional Jobicy region filters, e.g. [\"latam\"] or [\"europe\"]. Empty means all regions.",
+    "jobicy_geo": []
+  },
+
+  "_career_boards": "Employers' own job boards with public APIs. ats is greenhouse or ashby; board is the slug in the board URL (boards.greenhouse.io/<board>, jobs.ashbyhq.com/<board>).",
+  "career_boards": [],
+
+  "linkedin": {
+    "_note": "Logged-out guest search, used only when the linkedin-search portal CLI cannot run. Stops at the first HTTP 429 and never retries.",
+    "max_calls": 15
+  }
+}

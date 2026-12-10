@@ -61,7 +61,14 @@ First check for installed portals: if none exists (see **No portal installed** i
 bun --version
 ```
 
-If this fails (bun not installed), skip to **1c (WebSearch fallback)** for all portals and note the fallback in the Step 5 output.
+If this fails (bun not installed), cover `freehire-search` and `linkedin-search` with **tools/portal_fallback.py** (same endpoints, same result shape, from Python's standard library) and every other portal with **1c (WebSearch fallback)**, and note the fallback in the Step 5 output:
+
+```bash
+python3 tools/portal_fallback.py freehire "<temporary freehire.json>" --query "<term>" [--query "<term>"] --days 14
+python3 tools/portal_fallback.py linkedin "<temporary linkedin.json>" --query "<term>" [--query "<term>"] --location "<City, Country>" --days 14
+```
+
+One `--query` per plain term, as in 1b. The LinkedIn fallback stops at the first HTTP 429 and caps itself at `linkedin.max_calls` from `job_scraper/config.json` (default 15); never retry or route around a block. Tag its results `fallback (python)` in Step 5.
 
 #### 1b. Run CLI tools (primary — run these in parallel where possible)
 
@@ -95,6 +102,17 @@ Use the site-specific query strings from `search-queries.md` directly as WebSear
 
 Tag each fallback result as WebSearch-sourced, keeping the portal tag when the fallback stands in for an installed portal whose CLI failed. Step 4 persists this as the entry's `source`, and Step 5 reports which portals ran on the fallback this run.
 
+#### 1d. Remote boards and employer job boards (when `job_scraper/config.json` exists)
+
+These sources need no portal CLI and run whenever `/setup` has written the search settings (`job_scraper/config.json`; skip this step silently when the file is missing):
+
+```bash
+python3 tools/remote_boards.py "<temporary boards.json>" --days 14
+python3 tools/portal_fallback.py boards "<temporary career_boards.json>"
+```
+
+`remote_boards.py` reads the remote-job boards' public APIs (Remotive, Remote OK, Himalayas, Working Nomads, Jobicy, We Work Remotely), keeps titles matching the settings' `title_include` and tags each result `eligible`, `restricted` or `unstated` for the candidate's location. `boards` reads the employers listed under `career_boards` (Greenhouse and Ashby public APIs). Add both outputs to the Step 1 pool. If either exits 2, report its message (usually unfilled settings) and continue without it.
+
 ### Step 2: Fetch & Parse
 
 Before detail fetches, combine the promising search hits into a JSON array in a temporary file outside the repo. Include each hit's source portal and `source` (`cli` or `websearch`), then run:
@@ -103,7 +121,15 @@ Before detail fetches, combine the promising search hits into a JSON array in a 
 python3 tools/scrape_state.py candidates --results "<temporary search results.json>"
 ```
 
-Only fetch details for the returned `selected` hits. The helper checks prior URLs (including legacy-key entries), company+title pairs, the application tracker, and duplicates within this run. This avoids repeat detail requests on every scrape. If `invalid` lists malformed hits, report them as portal data errors and continue with the valid hits; never invent a missing company or URL. Keep the returned hits for Step 4; never paste the history file into the agent context.
+Then pre-screen the `selected` hits against the candidate's own filters (titles, deal-breakers, eligibility), when `job_scraper/config.json` exists:
+
+```bash
+python3 tools/prescreen.py "<temporary candidates.json>" --out "<temporary screened.json>"
+```
+
+Carry on with its `keep` list; its `skip` list goes to Step 4 with `status: "skipped"` and each job's `skip_reason`, so the next run does not refetch them. Show the per-reason skip counts in Step 5, so a rule that is too broad is visible. A kept hit marked `body: false` has had no body rules applied yet: re-run `prescreen.py` on it after its detail fetch.
+
+Only fetch details for the returned `selected` hits (the `keep` list when pre-screened). The helper checks prior URLs (including legacy-key entries), company+title pairs, the application tracker, and duplicates within this run. This avoids repeat detail requests on every scrape. If `invalid` lists malformed hits, report them as portal data errors and continue with the valid hits; never invent a missing company or URL. Keep the returned hits for Step 4; never paste the history file into the agent context.
 
 For each selected result from Step 1:
 
@@ -279,14 +305,20 @@ skipped (disabled): <portal-name>, <portal-name>
 
 fallback (websearch): <portal-name>, <portal-name>
 
+fallback (python): freehire-search, linkedin-search
+
+pre-screened: 37 skipped (off-topic title 21, US work authorization required 9, excluded title 7)
+
 no portals installed: every result came from WebSearch. Portal CLIs for your market may exist at https://github.com/ai-job-search-dev/community-portals - run /setup --section search for the copy prompt, or build one with /add-portal.
 
 health: <portal-name> - degraded (company null on all 12 results); parsing anchors in .agents/skills/<portal-name>/url-reference.md
 health: <portal-name> - broken (0 results for the SKILL.md test query and a broader retry); parsing anchors in .agents/skills/<portal-name>/url-reference.md
 
-| # | Fit | Title | Company | Location | Deadline | URL |
-|---|-----|-------|---------|----------|----------|-----|
-| 1 | High | ... | ... | ... | ... | [Link](...) |
+| # | Fit | Title | Company | Location | Eligibility | Deadline | URL |
+|---|-----|-------|---------|----------|-------------|----------|-----|
+| 1 | High | ... | ... | ... | eligible | ... | [Link](...) |
+
+The Eligibility column comes from `prescreen.py` (`eligible`, `restricted` or `unstated`: where a remote posting says the candidate may work from, read against `eligible_locations`). Leave it blank when the run was not pre-screened. `unstated` is not `eligible`: the body still has to say so, or the user confirms with the employer.
 
 If Step 2.5 flagged a mass-posting pattern, note it in the Title cell (e.g. "Frontend Developer (posted in 6 cities)") rather than burying it. Do the same for a declared-language-insufficient-level flag from the Language Gate (e.g. "Backend Engineer ⚠ fluent English required") - both are signals the user should see at a glance, not just in the detail highlights below.
 
