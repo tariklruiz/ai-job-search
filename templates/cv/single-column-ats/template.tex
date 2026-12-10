@@ -1,0 +1,130 @@
+%% !TEX program = lualatex
+%% =====================================================================
+%%  single-column-ats - a CV layout ported from a Word document to LaTeX.
+%%
+%%  A reference port: it reproduces a real candidate's Word CV (US Letter,
+%%  Calibri, navy uppercase headings with a rule, one column) and was
+%%  measured against the rendered source. See templates/README.md,
+%%  "Porting your own CV's layout", for how it was built and verified.
+%%
+%%  Compile:  lualatex template.tex
+%%
+%%  Two parts:
+%%    1. LAYOUT  - page geometry, fonts, colours and macros. Never edited
+%%       after the port.
+%%    2. CONTENT - everything below the CONTENT banner. /apply rewrites
+%%       only this part (tools/check_template_layout.py enforces it);
+%%       one macro call per line, no manual spacing.
+%% =====================================================================
+%% LAYOUT
+%% =====================================================================
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[letterpaper,top=0.78cm,bottom=0.64cm,left=1.45cm,right=1.45cm]{geometry}
+\usepackage{fontspec}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{needspace}
+
+%% Carlito is metric-compatible with Calibri (and OFL-licensed), so line
+%% breaks fall where the Word original has them. TeX Live ships it as the
+%% `carlito` package. If the family name is not found, point at the files:
+%%   \setmainfont{Carlito}[Path=/usr/share/fonts/truetype/crosextra/,
+%%     Extension=.ttf, UprightFont=*-Regular, BoldFont=*-Bold,
+%%     ItalicFont=*-Italic, BoldItalicFont=*-BoldItalic]
+\setmainfont{Carlito}[Ligatures={Common,Rare}]
+
+\definecolor{cvhead}{HTML}{1F3864}   %% name and section headings
+\definecolor{cvbody}{HTML}{222222}   %% body text
+\definecolor{cvdate}{HTML}{666666}   %% dates on the company line
+\definecolor{cvlink}{HTML}{0563C1}   %% hyperlinks
+
+%% Word does not hyphenate by default; LaTeX does. Turning it off keeps the
+%% line breaks where the Word file has them.
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\emergencystretch=1em
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\makeatletter
+\renewcommand\normalsize{\@setfontsize\normalsize{9.5}{11.6}}
+\makeatother
+\AtBeginDocument{\normalsize\color{cvbody}\raggedright}
+
+%% ---- macros -----------------------------------------------------------
+\newcommand{\cvlink}[2]{\href{#1}{\color{cvlink}\underline{#2}}}
+\newcommand{\cvname}[1]{{\fontsize{17}{20.4}\selectfont\bfseries\color{cvhead}\MakeUppercase{#1}\par}\vspace{4.5pt}}
+\newcommand{\cvheadline}[1]{{\fontsize{10}{12.2}\selectfont #1\par}\vspace{2.2pt}}
+\newcommand{\cvcontact}[1]{{\fontsize{9}{11}\selectfont #1\par}\vspace{0.9pt}}
+\newcommand{\cvsection}[1]{%
+  \par\addvspace{6pt}%
+  \noindent{\fontsize{11}{13.4}\selectfont\bfseries\color{cvhead}\MakeUppercase{#1}}\par
+  \nobreak\vspace{7.5pt}%
+  {\color{cvhead}\hrule height 0.75pt}%
+  \vspace{2pt}}
+\newcommand{\cvsummary}[1]{\noindent #1\par\vspace{1pt}}
+\newcommand{\cvskill}[2]{\noindent\textbf{#1:} #2\par\vspace{1pt}}
+%% \cvjob{title}{company, city}{dates}: dates as an ASCII range, "Jun 2021 - Present".
+\newcommand{\cvjob}[3]{%
+  \par\addvspace{4.5pt}%
+  \needspace{4\baselineskip}%
+  \noindent\textbf{#1}\par
+  \noindent{\itshape #2\hspace{0.45em}\textcolor{cvdate}{#3}}\par}
+\newcommand{\cvproject}[3]{%
+  \par\addvspace{2pt}%
+  \needspace{3\baselineskip}%
+  \noindent\textbf{#1} $|$ \cvlink{#3}{#2}\par}
+\newcommand{\cvedu}[2]{\noindent\textbf{#1}#2\par\vspace{1pt}}
+\newcommand{\cvlabeled}[2]{\noindent\textbf{#1} #2\par\vspace{0.5pt}}
+\newcommand{\cvjobskills}[1]{{\fontsize{9}{11}\selectfont\noindent\textbf{\textcolor{cvhead}{Skills:}} #1\par}\vspace{1.5pt}}
+\newenvironment{cvlist}%
+  {\begin{itemize}[leftmargin=15.8pt,labelindent=5.1pt,labelsep=6.1pt,label=\textbullet,
+     itemsep=1pt,parsep=0pt,topsep=0pt,partopsep=0pt]}%
+  {\end{itemize}}
+
+\begin{document}
+
+%% =====================================================================
+%% CONTENT - /apply rewrites only what follows
+%% =====================================================================
+\cvname{[YOUR_NAME]}
+\cvheadline{[TARGET_TITLE] | [KEYWORD_1] | [KEYWORD_2] | [KEYWORD_3]}
+\cvcontact{[CITY], [COUNTRY] $|$ [YOUR_PHONE] $|$ \cvlink{mailto:[YOUR_EMAIL]}{[YOUR_EMAIL]} $|$ \cvlink{[YOUR_LINKEDIN_URL]}{[YOUR_LINKEDIN_DISPLAY]}}
+
+\cvsection{Summary}
+\cvsummary{[Three to five sentences: who you are, your strongest results with numbers, and what you are looking for.]}
+
+\cvsection{Skills}
+\cvskill{[Skill Category 1]}{[skill], [skill], [skill]}
+\cvskill{[Skill Category 2]}{[skill], [skill], [skill]}
+\cvskill{Languages}{[Language] ([level]), [Language] ([level])}
+
+\cvsection{Experience}
+\cvjob{[Job Title]}{[Company], [City]}{[Mon YYYY] - Present}
+\begin{cvlist}
+  \item {[What you did + technology + result, with a number where there is one]}
+  \item {[Achievement or responsibility 2]}
+\end{cvlist}
+\cvjobskills{[tool], [tool], [method]}
+\cvjob{[Job Title]}{[Company], [City]}{[Mon YYYY] - [Mon YYYY]}
+\begin{cvlist}
+  \item {[Achievement or responsibility 1]}
+  \item {[Achievement or responsibility 2]}
+\end{cvlist}
+\cvjobskills{[tool], [tool], [method]}
+
+\cvsection{Projects}
+\cvproject{[Project Name]}{[project-site.example]}{https://[project-site.example]}
+\begin{cvlist}
+  \item {[What it is and what you built]}
+\end{cvlist}
+\cvjobskills{[tool], [tool]}
+
+\cvsection{Education \& Certifications}
+\cvedu{[Degree type], [Field], }{[Institution] ([YYYY] - [YYYY])}
+\cvlabeled{Certifications:}{[Certification], [Issuer] ([YYYY])}
+
+\end{document}

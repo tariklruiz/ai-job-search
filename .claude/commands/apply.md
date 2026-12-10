@@ -259,6 +259,14 @@ cd ../cover_letters && xelatex -interaction=nonstopmode cover_<company>_<role>.t
 
 If either compile fails, fix the error and re-compile until clean. A missing `.sty`/`.cls` error: follow **Missing LaTeX packages** in `05-cv-templates.md`.
 
+**Ported layout: content only.** If the active CV template's skeleton (`templates/cv/<name>/template<CV_EXT>`) has a `CONTENT` banner comment, everything above it is the candidate's own layout and must come through tailoring unchanged. Write the tailored CV by copying the skeleton and replacing only what is below the banner, then run:
+
+```bash
+python3 tools/check_template_layout.py templates/cv/<name>/template<CV_EXT> cv/main_<company>_<role><CV_EXT>
+```
+
+Exit 1 means the layout part changed: restore it from the skeleton and tailor below the banner only. Exit 2 means the skeleton has no banner, so there is nothing to check.
+
 ### 5b. Inspect layout
 
 **Measure first, then look.** A visual read catches gross breakage but cannot tell you that a page is 40% empty, and the failure below survives both a clean compile and a correct page count:
