@@ -1,4 +1,4 @@
-# Chat kit: use the assistant in ChatGPT, Gemini or Claude
+# Chat kit: use the assistant in ChatGPT, Gemini, Claude, Instinct or Muse
 
 No terminal, no install, no coding agent. You get the same evaluation, CV, cover letter, form and interview rules as the agent version, set up once as a custom assistant in the chat app you already use.
 
@@ -45,7 +45,11 @@ Use a **Project** on claude.ai.
 1. Paste the instructions into **Project instructions** (Set custom instructions).
 2. Add the three `knowledge/` files and the fact sheet template to **Project knowledge**.
 
-### Any other chat, or no paid features
+### Instinct, Muse and other assistants
+
+Paste the instructions into the assistant's **standing or custom instructions**, then add the three `knowledge/` files and the fact sheet template wherever it accepts files. If it takes no files, paste the knowledge file you need into the chat when you need it (file 1 for evaluating a posting, 2 for the CV and letter, 3 for forms and interviews).
+
+### No custom assistants, or no paid features
 
 Start a new chat, paste the instructions as your first message, then attach the files. You will repeat this in every new chat, so the options above are worth it.
 

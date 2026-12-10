@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://claude.com/claude-code"><img src="https://img.shields.io/badge/built_on-Claude_Code-2A9D8F?style=flat" alt="Built on Claude Code" height="20"></a>
+  <a href="#choose-your-tool"><img src="https://img.shields.io/badge/works_with-Claude_Code_%7C_Codex_%7C_Gemini_%7C_ChatGPT-2A9D8F?style=flat" alt="Works with Claude Code, Codex, Gemini and ChatGPT" height="20"></a>
   &nbsp;
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2A9D8F?style=flat" alt="MIT license" height="20"></a>
   &nbsp;
@@ -12,8 +12,9 @@
 
 <p align="center">
   An AI-powered job application assistant, maintained by <a href="https://www.linkedin.com/in/tarikruizlauar">Tarik Ruiz Lauar</a>.<br>
-  Evaluate job postings, tailor your CV, write cover letters and prepare for interviews,<br>
-  with <a href="https://claude.com/claude-code">Claude Code</a> or straight from ChatGPT, Gemini or claude.ai.<br>
+  Evaluate job postings, tailor your CV, write cover letters and prepare for interviews<br>
+  with the AI tool you already use: a coding agent such as Claude Code, Codex or Gemini CLI,<br>
+  or a chat app such as ChatGPT, Gemini, claude.ai, Instinct or Muse.<br>
   <sub>A fork of <a href="https://github.com/MadsLorentzen/ai-job-search">ai-job-search</a>, created by Mads Lorentzen.</sub>
 </p>
 
@@ -37,7 +38,7 @@ I built this fork on top of [MadsLorentzen/ai-job-search](https://github.com/Mad
 
 | Addition | What you get |
 |---|---|
-| 💬 [Chat kit](chat/README.md) ([PT](chat/LEIAME.md)) | Use the assistant in **ChatGPT, Gemini or claude.ai** with no install: instructions in English and Portuguese, knowledge files, a fact sheet and an application log template. Built from the same rule files as the agent version. |
+| 💬 [Chat kit](chat/README.md) ([PT](chat/LEIAME.md)) | Use the assistant in **ChatGPT, Gemini, claude.ai, Instinct, Muse or any chat LLM** with no install: instructions in English and Portuguese, knowledge files, a fact sheet and an application log template. Built from the same rule files as the agent version. |
 | 🌎 Remote eligibility check | "Remote" and "anywhere" are not treated as "open to your country". Each posting is read as eligible, restricted or unstated before it gets a score. |
 | 🎯 Gap and effort rules | Missing one or two skills you can learn on the job: apply. The missing skill *is* the job: skip. Effort follows the verdict: a tailored application, a base CV with a new headline, or a one-line skip. |
 | ✋ Nothing cut without consent | When a CV runs past two pages, `/apply` proposes cuts and removes only what you approve. |
@@ -47,13 +48,13 @@ I built this fork on top of [MadsLorentzen/ai-job-search](https://github.com/Mad
 The rest of this README follows the original project's documentation.
 
 > [!NOTE]
-> This is an independent open-source project and is not affiliated with, endorsed by, sponsored by, or maintained by Anthropic. Anthropic and Claude Code are referenced only to describe the toolchain this workflow uses.
+> This is an independent open-source project and is not affiliated with, endorsed by, sponsored by, or maintained by Anthropic, OpenAI, Google or any other AI vendor. Their products are named only to describe the tools this workflow runs on.
 >
 > This project has **no affiliated cryptocurrency, token, or paid sponsorship program**. Anything claiming otherwise is unauthorized and should be treated as a scam. The only ways to support the project are [sponsoring the maintainer on GitHub](https://github.com/sponsors/tariklruiz) and contributing on GitHub.
 
 ## What this is
 
-A structured workflow that turns Claude Code into a full-stack job application assistant. Six commands carry you from an empty profile to a tracked result:
+A structured workflow that turns your AI assistant into a full-stack job application assistant. The rules live in plain Markdown files that any LLM can follow (see [Choose your tool](#choose-your-tool)). Six commands carry you from an empty profile to a tracked result:
 
 <p align="center">
   <img src="assets/readme/route.svg" alt="The workflow in order: /setup builds your profile, /scrape finds new postings, /rank shortlists the fits, /apply tailors a CV and cover letter, /interview preps every round, /outcome tracks each result." width="100%">
@@ -67,13 +68,23 @@ The framework encodes career guidance best practices, including structured evalu
 
 > 🎥 **Prefer to see it in action first?** [The Next New Thing did a hands-on walkthrough](https://www.youtube.com/watch?v=HoVxjMNFYv4) of how the workflow is actually used, from setup to a finished application (recorded August 2026 - commands may have evolved since).
 
-> 💬 **Only use ChatGPT, Gemini or claude.ai?** The [chat kit](chat/README.md) sets up the same evaluation, CV, cover letter, form and interview rules as a custom assistant in your chat app, in English or Portuguese. No install needed; it handles one posting at a time, without scraping or the LaTeX pipeline.
+### Choose your tool
+
+The evaluation, CV, cover letter, form and interview rules are plain Markdown under [`.claude/skills/`](.claude/skills/), so any capable LLM can follow them. How much of the workflow you get depends on the tool:
+
+| Your tool | How to use it | What you get |
+|---|---|---|
+| **[Claude Code](https://claude.com/claude-code)** | Follow the quick start below. | Everything: the slash commands, the reviewer agent, compiled and checked PDFs. The workflow was built and tested here. |
+| **Other coding agents** (Codex, Gemini CLI, Antigravity, Cursor, ...) | Open the folder in your agent; it reads [`AGENTS.md`](AGENTS.md). Ask for a workflow by name, e.g. "run the apply workflow for this posting". | The same workflow files, run through your agent's own tools. Slash-command shortcuts and the separate reviewer agent are Claude Code features, so results depend on your agent. |
+| **Chat apps** (ChatGPT, Gemini, claude.ai, Instinct, Muse, any chat LLM) | Set up the [chat kit](chat/README.md) ([PT](chat/LEIAME.md)) once as a custom assistant. No install. | Posting evaluation, CV and cover letter text, forms and interview prep, one posting at a time. No scraping, batch ranking or LaTeX pipeline. |
 
 ### What you need
 
+The rest of this quick start covers the coding-agent setup. Chat-app users only need the [chat kit](chat/README.md).
+
 | | |
 |---|---|
-| **[Claude Code](https://claude.com/claude-code)** | The CLI. No free tier: a Claude Pro/Max/Team subscription or Anthropic API credits (pay-per-token, usually cheaper for occasional use). |
+| **A coding agent** | [Claude Code](https://claude.com/claude-code) for the full workflow (no free tier: a Claude Pro/Max/Team subscription or Anthropic API credits), or another agent that reads `AGENTS.md`, such as Codex, Gemini CLI or Antigravity. |
 | **Python 3.10+** | For the tools in `tools/`. |
 | **[Bun](https://bun.sh)** | Runs the job portal CLI tools you copy in from community-portals. |
 | **LaTeX** | A minimal install with `lualatex` and `xelatex`: [TinyTeX](https://yihui.org/tinytex/) on macOS/Linux or [Basic MiKTeX](https://miktex.org/) on Windows, plus the packages in [SETUP.md](SETUP.md#latex-for-compiling-cvs-and-cover-letters). A full TeX Live, MacTeX or MiKTeX also works. |
@@ -82,7 +93,7 @@ The framework encodes career guidance best practices, including structured evalu
 <details>
 <summary>Fine print: other agents, LaTeX engines, PDF text extraction</summary>
 
-- **Using a different agent tool** (Codex, Antigravity, Gemini CLI)? Start at [`AGENTS.md`](AGENTS.md) - portal search skills you copy into `.agents/skills/` work there out of the box, and [community forks](https://github.com/ai-job-search-dev/ai-job-search/discussions/78) adapt the full workflow.
+- **Using a different agent tool** (Codex, Antigravity, Gemini CLI, Cursor)? Start at [`AGENTS.md`](AGENTS.md) - portal search skills you copy into `.agents/skills/` work there out of the box, the workflow files under `.claude/` are plain instructions your agent can follow, and [community forks](https://github.com/ai-job-search-dev/ai-job-search/discussions/78) adapt the full workflow.
 - **LaTeX engines.** The CV compiles with `lualatex` (pdflatex often fails on modern MiKTeX installs with `fontawesome5` font-expansion errors); the cover letter compiles with `xelatex` because `cover.cls` requires `fontspec`. The minimal TinyTeX/Basic MiKTeX install and its package list are in [SETUP.md](SETUP.md#latex-for-compiling-cvs-and-cover-letters).
 - **PDF text extraction.** `pypdf` is BSD-licensed and needs no Poppler. Poppler `pdftotext` remains a fallback (macOS: `brew install poppler`, Debian/Ubuntu: `apt install poppler-utils`, Windows: `choco install poppler`). If both are missing, the check degrades to a visual keyword review.
 
@@ -138,6 +149,8 @@ claude
 # Then inside Claude Code:
 /setup
 ```
+
+In another agent, open the folder and ask it to "run the setup workflow from `.claude/commands/setup.md`". The same applies to the commands below.
 
 `/setup` offers three paths: read your `documents/` folder if you have one populated (CV PDF, LinkedIn export, diplomas, reference letters, past applications), import a single CV pasted in chat, or walk through an interview. It auto-detects what you have and asks. Documents-folder mode is idempotent and safe to re-run as you add more material; see `documents/README.md` for the layout.
 
@@ -216,7 +229,7 @@ The `/apply` command runs a **drafter-reviewer workflow** with mandatory PDF com
 3. **Draft** a tailored CV and cover letter in LaTeX
 4. **Spawn a reviewer agent** that researches the company and critiques the drafts
 5. **Revise** based on the reviewer's feedback
-6. **Compile and inspect** both PDFs: lualatex for the CV, xelatex for the cover letter. Claude reads the rendered pages and iterates on the LaTeX until the CV is exactly 2 pages with no orphaned entry titles, and the cover letter is exactly 1 page with the signature visible and fonts consistent.
+6. **Compile and inspect** both PDFs: lualatex for the CV, xelatex for the cover letter. The agent reads the rendered pages and iterates on the LaTeX until the CV is exactly 2 pages with no orphaned entry titles, and the cover letter is exactly 1 page with the signature visible and fonts consistent.
 7. **ATS-check the CV**: extract the PDF's text layer (`pdftotext`, optional dependency) and verify it the way an ATS parser sees it — contact details present as literal text, no garbled glyphs, sane reading order — then score the posting's keyword coverage against the extraction. Keywords the profile genuinely supports get added; genuine gaps stay visible, never stuffed.
 8. **Present** the final output with a verification checklist
 
@@ -228,7 +241,7 @@ All claims in the CV and cover letter are verified against your actual profile. 
 - **PDF verification loop.** Most LaTeX-resume templates produce "looks fine in the .tex" output that breaks in the PDF: job titles orphan to the next page, cover letters spill onto page 2, bullet fonts silently fall back to the body font. The `/apply` command compiles and visually inspects every PDF and applies targeted fixes (`\needspace`, `\enlargethispage`, font-matching wrappers for list items) until the layout is clean. This runs automatically on every application.
 - **ATS verification on the PDF text layer.** An ATS reads the PDF's embedded text, not the rendered page — and LaTeX can silently produce PDFs whose text extracts as garbage (icon glyphs where the email should be, interleaved lines from multi-column layouts). `/apply` extracts the compiled CV's text layer with `pdftotext` and verifies contact details, reading order, and the posting's keyword coverage against what a parser actually sees. Honesty rule enforced: a keyword the profile doesn't support is acknowledged as a gap, never stuffed in.
 - **Relevance-weighted CV cutting.** When a CV overflows 2 pages, the workflow does not cut mechanically from the "oldest" section. It scores each candidate line by (a) relevance to the target posting, (b) uniqueness in the document, and (c) whether the cover letter depends on it, and proposes the lowest-total-score lines first. Nothing is removed without your approval. An older-role bullet that hits posting keywords ranks ahead of a recent-role bullet that does not.
-- **Drafter-reviewer separation.** The drafter writes; a second Claude agent, spawned with a fresh context, researches the company and critiques the drafts. The drafter then revises. This catches missed keywords, weak framing, and generic language that a single pass often leaves in.
+- **Drafter-reviewer separation.** The drafter writes; a second agent, spawned with a fresh context, researches the company and critiques the drafts. The drafter then revises. This catches missed keywords, weak framing, and generic language that a single pass often leaves in.
 - **Token-efficient reviewer dispatch.** The reviewer agent receives drafts inline rather than re-reading them, and the verification checklist runs once at the end of the workflow rather than being duplicated by both agents. Note: the new compile-and-inspect step in Step 5 spends some of those savings on PDF rendering and layout iteration — the workflow trades some end-to-end token cost for a real reduction in broken PDFs reaching the user.
 
 </details>
