@@ -282,7 +282,7 @@ Include `\usepackage{needspace}` in the preamble.
 Add `\enlargethispage{2-3\baselineskip}` before a late section (e.g., before `\section{Honors and Awards}`) to stretch page 2 by a few lines. This is the standard LaTeX rescue for near-miss overflows.
 
 **Problem: 3 pages with significant content on page 3**
-Cut content — do not compress geometry or `\vspace`. See "Relevance-weighted cutting" below for the rule.
+Ask the user before cutting anything: propose cuts ranked by "Relevance-weighted cutting" below and remove only what they approve. Modest spacing adjustments are fine; do not compress geometry or `\vspace` until the CV looks cramped.
 
 **Problem: content finishes early on page 2 (feels thin)**
 Restore the highest-relevance item that was previously cut — a CV that ends mid-page 2 looks incomplete.
@@ -348,9 +348,11 @@ The CV **must** fit on exactly 2 pages when compiled. Use these content limits a
 | Awards | 3 entries, single line each |
 | References | "Available upon request." (single line) |
 
-**If in doubt, cut rather than squeeze.** Reducing `\vspace` or geometry scale to force-fit content makes the CV look cramped.
+**Never remove the candidate's content without their consent.** The budget above guides new wording; it is not permission to delete bullets that exist in the master CV. If the CV overflows, tighten spacing first (within reason: a cramped CV reads badly), then propose cuts to the user and remove only what they approve.
 
 ## Relevance-weighted cutting (the right way to shrink a CV)
+
+**These rules rank cut proposals; the user decides.** Present the candidate lines in order, each with the reason it scored low, and cut only the lines the user approves. If they decline, keep the content and tell them the CV runs past the page budget.
 
 **Cut by signal, not by section.** Static priority lists ("remove oldest education first, then shorten the earliest role...") are wrong when a relevant "lower-priority" item is competing with an irrelevant "higher-priority" item. An older-role bullet that speaks directly to the posting is worth more than a recent-role bullet that does not.
 
@@ -360,7 +362,7 @@ For every candidate line, score three things:
 2. **Uniqueness** — is it the only place this claim appears, or is it duplicated elsewhere in the CV?
 3. **Narrative load** — does the cover letter depend on it? If cutting the line would force you to rewrite a cover-letter paragraph, it is load-bearing.
 
-Cut the lowest-total-score line first, regardless of which section it sits in.
+Propose the lowest-total-score line first, regardless of which section it sits in.
 
 ### Practical order of cuts (easiest → last resort)
 
