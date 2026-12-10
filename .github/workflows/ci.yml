@@ -215,34 +215,41 @@ jobs:
             exit 1
           fi
       - name: Compile example template (single-column-ats, lualatex)
-        # The shipped /add-template example. It needs the Carlito font: TeX Live
-        # ships it as the carlito package (texlive-latest leg); on the bookworm leg
-        # it comes from texlive-fonts-extra.
+        # The shipped /add-template example. Like /add-template Step 4, fill the
+        # [YOUR_...] placeholder tokens with dummy text first: their underscores are
+        # math-mode characters to LaTeX. Carlito comes from TeX Live's carlito
+        # package (texlive-latest leg) or texlive-fonts-extra (bookworm leg).
         run: |
           cd templates/cv/single-column-ats
           mkdir -p build
-          lualatex -interaction=nonstopmode -halt-on-error -output-directory=build template.tex
-          test -f build/template.pdf
-          if grep -q '^!' build/template.log; then
+          python3 - <<'PY'
+          import pathlib, re
+          src = pathlib.Path("template.tex").read_text(encoding="utf-8")
+          filled = re.sub(r"\[[A-Z][A-Z0-9_]*\]", "Sample", src)
+          pathlib.Path("_compile_test.tex").write_text(filled, encoding="utf-8")
+          PY
+          lualatex -interaction=nonstopmode -halt-on-error -output-directory=build _compile_test.tex
+          test -f build/_compile_test.pdf
+          if grep -q '^!' build/_compile_test.log; then
             echo '::error::lualatex reported errors compiling templates/cv/single-column-ats/template.tex'
-            grep -A3 '^!' build/template.log
+            grep -A3 '^!' build/_compile_test.log
             exit 1
           fi
-          if grep -qF 'Overfull \hbox' build/template.log; then
+          if grep -qF 'Overfull \hbox' build/_compile_test.log; then
             echo '::error::templates/cv/single-column-ats/template.tex overflows the text width (Overfull \hbox)'
-            grep -F -A2 'Overfull \hbox' build/template.log
+            grep -F -A2 'Overfull \hbox' build/_compile_test.log
             exit 1
           fi
       - name: Verify extractable PDF text
         run: |
           python3 tools/verify_pdf.py cv/main_example.pdf --min-chars 100
           python3 tools/verify_pdf.py cover_letters/cover_example.pdf --min-chars 100
-          python3 tools/verify_pdf.py templates/cv/single-column-ats/build/template.pdf --min-chars 100
+          python3 tools/verify_pdf.py templates/cv/single-column-ats/build/_compile_test.pdf --min-chars 100
       - name: Check the example template's layout (small margin, no page number)
         # Exit 2 means no usable pdftotext -bbox on this leg: a skipped check, not a failure.
         run: |
           status=0
-          python3 tools/verify_layout.py templates/cv/single-column-ats/build/template.pdf || status=$?
+          python3 tools/verify_layout.py templates/cv/single-column-ats/build/_compile_test.pdf || status=$?
           if [ "$status" -eq 2 ]; then echo 'verify_layout skipped (no usable pdftotext -bbox)'; exit 0; fi
           exit "$status"
       - name: Assert stock PDF structure (upstream template only)
