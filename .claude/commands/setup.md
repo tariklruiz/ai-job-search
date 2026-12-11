@@ -340,7 +340,7 @@ For each reference:
 This section generates the search queries that power `/scrape`. Use the information from Sections 1, 4, and 7 to build targeted queries.
 
 Ask about:
-- **Role titles to search for:** Job titles for the same underlying work vary a lot across companies and markets - a "Data Scientist" role at one employer may be called "Insights Analyst" or "Data Consultant" at another. Ask about the function first: "What kind of work do you actually want to be doing day-to-day?" Then translate that into concrete search terms: "Given that, what job titles should I search for? For example: Data Scientist, ML Engineer, Geophysicist." Collect 3-8 specific titles, but keep the underlying function in mind - it feeds the category naming in `search-queries.md` and the Experience Match dimension in `04-job-evaluation.md`.
+- **Role titles to search for:** Job titles for the same underlying work vary a lot across companies and markets - a "Data Scientist" role at one employer may be called "Insights Analyst" or "Data Consultant" at another. Ask about the function first: "What kind of work do you actually want to be doing day-to-day?" Then translate that into concrete search terms: "Given that, what job titles should I search for? For example, depending on your field: Registered Nurse, Management Accountant, Marketing Manager, Civil Engineer, Data Scientist." Collect 3-8 specific titles, but keep the underlying function in mind - it feeds the category naming in `search-queries.md` and the Experience Match dimension in `04-job-evaluation.md`.
 - **Key skills as search terms:** "Which of your skills are most likely to appear in job postings?" Pick 3-5 that are distinctive and searchable.
 - **Target companies (optional):** "Are there specific companies you'd like to monitor for openings?"
 - **Geographic scope:** "Which cities or regions should I search in? How far are you willing to commute?" Use this to define the location filter tiers (ideal, acceptable, borderline, too far). If the scope adds a country that Section 1's work authorization answer did not cover, ask the same work authorization question for that country now, so its entry is ready before Step 3 writes it.
@@ -352,9 +352,10 @@ Ask about:
 - **CV language:** "Should your CVs be written in English (the default, accepted in most markets), or in your market's language?" Record the answer as a `CV language: <language>` line in CLAUDE.md's Identity section. Cover letters always match each posting's language automatically; this setting governs the CV only. If the user is unsure, keep English and note they can re-run `/setup --section search` to change it.
 
 **Important:** Also suggest role types the user may not have considered, based on their skill profile. For example:
-- If they have strong Python + domain expertise: "Have you considered roles like 'Technical Consultant' or 'Solutions Engineer' in your domain?"
-- If they have ML + a specific industry: "Companies in adjacent industries also hire for these skills. Should I include searches for [adjacent sector]?"
-- If they have project management experience alongside technical skills: "Would you also want to search for 'Technical Project Manager' or 'Team Lead' roles?"
+- If they combine a technical skill with domain expertise: "Have you considered consulting or customer-facing roles in your domain, such as 'Technical Consultant' or 'Solutions Engineer'?"
+- If they have hands-on experience in a regulated field (health, finance, law, education): "Should I include roles next to the practice itself, such as training, compliance, quality or operations?"
+- If they have a transferable skill + a specific industry: "Companies in adjacent industries also hire for these skills. Should I include searches for [adjacent sector]?"
+- If they have coordinated people or projects alongside their main work: "Would you also want to search for 'Project Manager' or 'Team Lead' roles in your field?"
 
 This proactive suggestion step helps users discover career paths they might not have considered.
 
@@ -434,7 +435,7 @@ Replace all placeholder tokens in the search queries file with the user's actual
   - Priority 1: Their strongest/most desired role direction
   - Priority 2: Their domain expertise
   - Priority 3: Adjacent roles they could pivot into
-  - Priority 4: Broader roles (wider net)
+  - Priority 4: Broader roles in their own field (wider net), from titles they named or agreed to. If they want no wider net, delete this priority rather than inventing titles
 
 ### 10. Write `job_scraper/config.json`
 Copy `job_scraper/config.example.json` to `job_scraper/config.json` (leave the example untouched) and fill it from the same answers. `/scrape`'s Python tools (`tools/remote_boards.py`, `tools/portal_fallback.py`, `tools/prescreen.py`) read it; nothing in it is specific to one country.

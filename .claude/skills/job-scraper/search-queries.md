@@ -87,23 +87,23 @@ site:[YOUR_JOB_BOARD] "[YOUR_ADJACENT_TITLE_1]" [YOUR_KEY_SKILL] [YOUR_CITY]
 site:[YOUR_JOB_BOARD] "[YOUR_ADJACENT_TITLE_2]" [YOUR_KEY_SKILL] [YOUR_CITY]
 ```
 
-### Priority 4: Broader Technical / Consulting
+### Priority 4: [YOUR_BROADER_ROLE_TYPE]
 
-Wider net for general technical roles.
+Wider net: more general roles in your field. Used by "/scrape broad"; delete this priority if you do not want one.
 
 #### Plain terms (portal CLIs)
 
 ```
-[YOUR_KEY_SKILL] developer
-technical consultant
+[YOUR_BROADER_TITLE_1]
+[YOUR_BROADER_TITLE_2]
 ```
 
 #### WebSearch-only (`site:` fallback)
 
 ```
-site:[YOUR_JOB_BOARD] [YOUR_KEY_SKILL] developer [YOUR_CITY]
-site:linkedin.com/jobs "[YOUR_KEY_SKILL] developer" [YOUR_CITY]
-site:[YOUR_JOB_BOARD] "technical consultant" [YOUR_DOMAIN] [YOUR_CITY]
+site:[YOUR_JOB_BOARD] "[YOUR_BROADER_TITLE_1]" [YOUR_CITY]
+site:linkedin.com/jobs "[YOUR_BROADER_TITLE_1]" [YOUR_CITY]
+site:[YOUR_JOB_BOARD] "[YOUR_BROADER_TITLE_2]" [YOUR_DOMAIN] [YOUR_CITY]
 ```
 
 ## Location Filter
